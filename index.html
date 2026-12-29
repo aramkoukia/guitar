@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A daily flamenco guitar practice planner with timers and complete routines.">
   <title>Flamenco Daily Practice</title>
-  <link rel="stylesheet" href="styles.css?v=20261229-barres">
+  <link rel="stylesheet" href="styles.css?v=20261229-quick-songs">
 </head>
 <body>
   <header class="site-header">
@@ -44,6 +44,40 @@
         </span>
       </label>
       <p class="custom-help">Choose 15–120 minutes. Sessions under 15 minutes do not allow every practice area.</p>
+
+      <div class="quick-practice-card">
+        <div>
+          <span class="eyebrow">Quick practice</span>
+          <h2>Work on one exercise</h2>
+          <p>Choose a block and a short time without building a full session.</p>
+        </div>
+        <label for="quickExerciseSelect">
+          <span>Exercise</span>
+          <select id="quickExerciseSelect"></select>
+        </label>
+        <label for="quickMinutes">
+          <span>Minutes</span>
+          <input id="quickMinutes" type="number" min="1" max="60" value="5" inputmode="numeric">
+        </label>
+        <button class="primary-button" id="startQuickExercise" type="button">Start exercise</button>
+      </div>
+
+      <div class="quick-practice-card song-practice-card">
+        <div>
+          <span class="eyebrow">Song practice</span>
+          <h2>Practice chords and lyrics</h2>
+          <p>Use original, short practice songs with chord changes shown above the words.</p>
+        </div>
+        <label for="songSelect">
+          <span>Song</span>
+          <select id="songSelect"></select>
+        </label>
+        <label for="songMinutes">
+          <span>Minutes</span>
+          <input id="songMinutes" type="number" min="1" max="60" value="5" inputmode="numeric">
+        </label>
+        <button class="primary-button" id="startSongPractice" type="button">Start song practice</button>
+      </div>
 
       <label class="routine-picker" for="routineSelect">
         <span>
@@ -115,8 +149,8 @@
     <p>Made for daily practice. Progress comes from consistency, not from playing fast.</p>
   </footer>
 
-  <script src="practice-data.js?v=20261229-barres"></script>
-  <script src="audio.js?v=20261229-barres"></script>
-  <script src="app.js?v=20261229-barres"></script>
+  <script src="practice-data.js?v=20261229-quick-songs"></script>
+  <script src="audio.js?v=20261229-quick-songs"></script>
+  <script src="app.js?v=20261229-quick-songs"></script>
 </body>
 </html>

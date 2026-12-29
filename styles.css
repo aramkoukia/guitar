@@ -291,6 +291,71 @@ h1 {
   font-size: 0.72rem;
 }
 
+.quick-practice-card {
+  display: grid;
+  grid-template-columns: minmax(240px, 1fr) repeat(2, minmax(120px, 0.55fr)) auto;
+  gap: 18px;
+  align-items: end;
+  margin-top: 30px;
+  padding: 22px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.quick-practice-card h2 {
+  margin: 8px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: 1.55rem;
+  font-weight: 400;
+}
+
+.quick-practice-card p {
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
+.quick-practice-card label span {
+  display: block;
+  margin-bottom: 7px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-transform: uppercase;
+}
+
+.quick-practice-card select,
+.quick-practice-card input {
+  width: 100%;
+  min-height: 48px;
+  padding: 10px 12px;
+  border: 1px solid #cfc7bc;
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font: inherit;
+}
+
+.song-practice-card {
+  margin-top: 16px;
+}
+
+.song-lyrics {
+  overflow-x: auto;
+  margin: 14px 0 0;
+  padding: 16px;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: #fff;
+  color: var(--ink);
+  font-family: "JetBrains Mono", monospace;
+  font-size: 0.78rem;
+  line-height: 1.8;
+  white-space: pre-wrap;
+}
+
 .routine-picker {
   display: grid;
   grid-template-columns: 1fr minmax(280px, 0.75fr);
@@ -915,6 +980,10 @@ footer {
   .routine-picker {
     grid-template-columns: 1fr;
     gap: 14px;
+  }
+
+  .quick-practice-card {
+    grid-template-columns: 1fr;
   }
 
   .chord-progression-preview {

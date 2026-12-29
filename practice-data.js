@@ -44,6 +44,57 @@
     { name: "C-sharp minor rotation", chords: "C#m–A–E–B", style: "A common minor-key rock and pop rotation that uses barre shapes.", rhythm: "Usually 4/4; use a controlled downstroke pattern before adding syncopation." }
   ];
 
+  const SONGS = [
+    {
+      title: "Morning in the Courtyard",
+      style: "Gentle Spanish-influenced practice song",
+      rhythm: "Steady 4/4; keep the pulse even and leave space between phrases.",
+      chords: "Am–G–F–E",
+      lyrics: [
+        "[Am]Morning light is on the wall",
+        "[G]Footsteps passing in the hall",
+        "[F]One clear note and one soft phrase",
+        "[E]Carry quietly through the day",
+        "[Am]Hands are calm and strings are clear",
+        "[G]Every small change brings us near",
+        "[F]Sing the line, then let it breathe",
+        "[E]Find the answer underneath"
+      ]
+    },
+    {
+      title: "The Red Moon",
+      style: "Slow minor-key practice song",
+      rhythm: "Slow 4/4 or a free pulse; emphasize the return to Am.",
+      chords: "Am–G–F–E7",
+      lyrics: [
+        "[Am]Red moon rising over stone",
+        "[G]One old rhythm, all my own",
+        "[F]Finger to string, the evening hums",
+        "[E7]Hold the answer, then it comes",
+        "[Am]Soft hands move and shadows sway",
+        "[G]Notes become a road today",
+        "[F]No need to hurry, no need to prove",
+        "[E7]Let the smallest phrase move"
+      ]
+    },
+    {
+      title: "Little Compás",
+      style: "Simple flamenco-style practice song",
+      rhythm: "Practice over a steady 12-beat feel; count the accents before playing.",
+      chords: "Am–F–G–E",
+      lyrics: [
+        "[Am]Count the beat and count again",
+        "[F]Make a space for every change",
+        "[G]Let the accents find the line",
+        "[E]Keep the ending clear and fine",
+        "[Am]Small steps moving through the night",
+        "[F]One good phrase, one clean light",
+        "[G]Rest a while, then start once more",
+        "[E]Leave a silence by the door"
+      ]
+    }
+  ];
+
   const VIDEO_REFERENCES = {
     warmup: { id: "64rs1a6ONbU", title: "Right-way flamenco guitar warm-up" },
     technique: { id: "oAGo_9lOInQ", title: "Picado exercise and speed drill" },
@@ -88,8 +139,9 @@
     melody: { caption: "Hum or sing the line first, then play the same contour with clean shifts and an intentional ending.", picture: `<svg viewBox="0 0 220 70"><path d="M20 48c25-40 45-40 70 0s45 40 70 0 45-40 40-34" fill="none" stroke="#29241f" stroke-width="3"/><g fill="#bc4b38"><circle cx="55" cy="20" r="6"/><circle cx="125" cy="48" r="6"/><circle cx="180" cy="14" r="6"/></g><text x="110" y="66" text-anchor="middle" fill="#706b64" font-size="10">SING • PLACE • RESOLVE</text></svg>` },
     listening: { caption: "Clap or hum the phrase before playing. Listen for where the accent changes and where silence matters.", picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#706b64" stroke-width="2"/><g fill="#29241f"><circle cx="48" cy="35" r="6"/><circle cx="88" cy="35" r="6"/><circle cx="128" cy="35" r="11" fill="#bc4b38"/><circle cx="168" cy="35" r="6"/></g><text x="110" y="62" text-anchor="middle" fill="#706b64" font-size="10">HEAR • CLAP • IMITATE</text></svg>` },
     improvisation: { caption: "Use short calls and responses. Repeat a useful motif and resolve it clearly in the compás.", picture: `<svg viewBox="0 0 220 70"><path d="M20 50c22-42 42-42 64 0s42 42 64 0 42-42 52-22" fill="none" stroke="#29241f" stroke-width="3"/><circle cx="84" cy="8" r="6" fill="#bc4b38"/><circle cx="148" cy="50" r="6" fill="#bc4b38"/></svg>` },
+    song: { caption: "Sing or hum the line, then play the chord changes with the same pulse and phrase shape.", picture: `<svg viewBox="0 0 220 70"><path d="M24 46V24h20v22M44 24l48-10v32l-48 10M92 24h88" fill="none" stroke="#29241f" stroke-width="3"/><circle cx="18" cy="46" r="7" fill="#bc4b38"/><circle cx="86" cy="46" r="7" fill="#bc4b38"/></svg>` },
     cooldown: { caption: "Slow down, listen for an even tone, and write one useful improvement for next time.", picture: `<svg viewBox="0 0 220 70"><path d="M30 35h160" stroke="#706b64" stroke-width="2"/><circle cx="110" cy="35" r="24" fill="none" stroke="#bc4b38" stroke-width="3"/><circle cx="110" cy="35" r="5" fill="#29241f"/></svg>` }
   };
 
-  window.FlamencoPracticeData = { DAY_FOCUS, EXERCISES, CHORD_PROGRESSIONS, VIDEO_REFERENCES, REFERENCE_ART };
+  window.FlamencoPracticeData = { DAY_FOCUS, EXERCISES, CHORD_PROGRESSIONS, SONGS, VIDEO_REFERENCES, REFERENCE_ART };
 })();

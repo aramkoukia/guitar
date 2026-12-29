@@ -16,6 +16,7 @@ const elements = {
   sessionDate: $("#sessionDate"),
   sessionTitle: $("#sessionTitle"),
   sessionSummary: $("#sessionSummary"),
+  sessionChordProgression: $("#sessionChordProgression"),
   sessionMinutes: $("#sessionMinutes"),
   routineList: $("#routineList"),
   finishSession: $("#finishSession"),
@@ -123,6 +124,8 @@ function buildSession() {
   elements.sessionDate.textContent = formatDate(new Date());
   elements.sessionMinutes.textContent = selectedMinutes;
   elements.sessionSummary.textContent = `${focus.name} is the selected emphasis. The session contains ${sessionPlan.length} practice blocks, each with its own timer.`;
+  elements.sessionChordProgression.textContent =
+    `Chord block: ${CHORD_PROGRESSIONS[selectedChordProgression].chords} — ${CHORD_PROGRESSIONS[selectedChordProgression].name}`;
   elements.setupPanel.classList.add("hidden");
   elements.sessionPanel.classList.remove("hidden");
   elements.saveMessage.textContent = "";
@@ -165,7 +168,15 @@ function renderRoutine() {
     instructions.textContent = exercise.id === "chords"
       ? `${exercise.instructions} Practice ${exercise.progression.chords}, the ${exercise.progression.name}.`
       : exercise.instructions;
-    text.append(title, category, instructions);
+    const video = VIDEO_REFERENCES[exercise.id];
+    const videoLink = document.createElement("a");
+    videoLink.className = "routine-video-link";
+    videoLink.href = `https://www.youtube.com/watch?v=${video.id}`;
+    videoLink.target = "_blank";
+    videoLink.rel = "noopener noreferrer";
+    videoLink.textContent = `Reference video: ${video.title}`;
+    videoLink.addEventListener("click", (event) => event.stopPropagation());
+    text.append(title, category, instructions, videoLink);
 
     const duration = document.createElement("div");
     duration.className = "routine-time";
@@ -197,7 +208,6 @@ function renderRoutine() {
       progressionText.textContent = `${exercise.progression.chords} — ${exercise.progression.name}`;
       caption.append(progressionLabel, progressionText);
     }
-    const video = VIDEO_REFERENCES[exercise.id];
     const videoButton = document.createElement("button");
     videoButton.type = "button";
     videoButton.className = "reference-video-button";

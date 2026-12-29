@@ -461,6 +461,13 @@ h1 {
   color: var(--muted);
 }
 
+.session-chord-progression {
+  margin-top: 10px;
+  color: var(--accent) !important;
+  font-size: 0.82rem;
+  font-weight: 750;
+}
+
 .session-length {
   flex: 0 0 auto;
   padding: 18px 22px;
@@ -619,6 +626,16 @@ h1 {
   color: var(--muted);
   font-size: 0.82rem;
   line-height: 1.45;
+}
+
+.routine-video-link {
+  display: inline-block;
+  margin-top: 10px;
+  color: var(--accent);
+  font-size: 0.72rem;
+  font-weight: 800;
+  text-decoration: underline;
+  text-underline-offset: 3px;
 }
 
 .routine-item time {

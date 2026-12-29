@@ -17,6 +17,19 @@ A dependency-free static website for planning balanced daily flamenco guitar ses
 
 https://koukia.ca/guitar
 
+## Visitor analytics
+
+The repository is public, so GitHub's free built-in Traffic view can be used for recent visitor
+activity:
+
+1. Open [this repository on GitHub](https://github.com/aramkoukia/guitar).
+2. Select **Insights**.
+3. Select **Traffic**.
+
+GitHub reports recent views and unique visitors, along with referrers and popular content. The
+report is available to repository owners and maintainers and is limited to a recent activity window.
+No analytics account or tracking script is required.
+
 ## Run locally
 
 Open `index.html` directly, or serve the repository with:

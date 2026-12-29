@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="A daily flamenco guitar practice planner with timers and complete routines.">
+  <title>Flamenco Daily Practice</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <header class="site-header">
+    <a class="brand" href="#top" aria-label="Flamenco Daily Practice home">
+      <span class="brand-mark" aria-hidden="true">F</span>
+      <span>Flamenco Daily Practice</span>
+    </a>
+    <div class="header-stat" id="headerStat">A little each day</div>
+  </header>
+
+  <main id="top">
+    <section class="setup-panel" id="setupPanel" aria-labelledby="setupTitle">
+      <div class="eyebrow">Your daily ritual</div>
+      <h1 id="setupTitle">Play with purpose.</h1>
+      <p class="intro">Choose a session length and get a balanced flamenco routine covering technique, rhythm, rasgueado, repertoire, listening, and musical expression.</p>
+
+      <div class="duration-heading">
+        <h2>How long will you practice?</h2>
+        <span id="dayLabel"></span>
+      </div>
+      <div class="duration-options" role="group" aria-label="Practice duration">
+        <button class="duration-option" data-minutes="15" type="button"><strong>15</strong><span>min</span></button>
+        <button class="duration-option selected" data-minutes="30" type="button"><strong>30</strong><span>min</span></button>
+        <button class="duration-option" data-minutes="45" type="button"><strong>45</strong><span>min</span></button>
+        <button class="duration-option" data-minutes="60" type="button"><strong>60</strong><span>min</span></button>
+      </div>
+
+      <label class="custom-duration" for="customMinutes">
+        <span>Custom duration</span>
+        <span class="custom-input-wrap">
+          <input id="customMinutes" type="number" min="15" max="120" value="30" inputmode="numeric">
+          <span>min</span>
+        </span>
+      </label>
+      <p class="custom-help">Choose 15–120 minutes. Sessions under 15 minutes do not allow every practice area.</p>
+
+      <div class="focus-card">
+        <span class="focus-label">Today's emphasis</span>
+        <strong id="focusName">Compás and pulse</strong>
+        <p id="focusDescription">Deepen rhythm first, then carry that pulse through the rest of the session.</p>
+      </div>
+
+      <button class="primary-button" id="startSession" type="button">
+        Build my practice
+        <span aria-hidden="true">→</span>
+      </button>
+    </section>
+
+    <section class="session-panel hidden" id="sessionPanel" aria-labelledby="sessionTitle">
+      <div class="session-topline">
+        <button class="text-button" id="backButton" type="button">← Change duration</button>
+        <span id="sessionDate"></span>
+      </div>
+
+      <div class="session-heading">
+        <div>
+          <div class="eyebrow">Today's practice</div>
+          <h1 id="sessionTitle">Balanced session</h1>
+          <p id="sessionSummary"></p>
+        </div>
+        <div class="session-length">
+          <strong id="sessionMinutes">30</strong>
+          <span>minutes</span>
+        </div>
+      </div>
+
+      <div class="timer-card">
+        <div class="timer-meta">
+          <span id="exerciseNumber">Exercise 1 of 8</span>
+          <span id="exerciseCategory">Warm-up</span>
+        </div>
+        <h2 id="exerciseName">Seated setup and relaxed posture</h2>
+        <p id="exerciseInstructions"></p>
+        <div class="timer-display" id="timerDisplay" aria-live="off">03:00</div>
+        <div class="timer-progress" aria-hidden="true"><span id="timerProgress"></span></div>
+        <div class="timer-controls">
+          <button class="icon-button" id="resetTimer" type="button" aria-label="Restart this exercise">↺</button>
+          <button class="primary-button timer-main" id="toggleTimer" type="button">Start</button>
+          <button class="icon-button" id="skipExercise" type="button" aria-label="Skip to next exercise">→</button>
+        </div>
+      </div>
+
+      <ol class="routine-list" id="routineList" aria-label="Practice routine"></ol>
+
+      <div class="session-footer">
+        <button class="secondary-button" id="finishSession" type="button">Finish session</button>
+        <p id="saveMessage" role="status"></p>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <p>Made for daily practice. Progress comes from consistency, not from playing fast.</p>
+  </footer>
+
+  <script src="app.js"></script>
+</body>
+</html>

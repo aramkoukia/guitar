@@ -293,7 +293,7 @@ h1 {
 
 .quick-practice-card {
   display: grid;
-  grid-template-columns: minmax(240px, 1fr) repeat(2, minmax(120px, 0.55fr)) auto;
+  grid-template-columns: minmax(220px, 1fr) minmax(360px, 1.8fr) 84px auto;
   gap: 18px;
   align-items: end;
   margin-top: 30px;
@@ -302,6 +302,31 @@ h1 {
   border-radius: 18px;
   background: #fff;
   box-shadow: var(--shadow);
+}
+
+.practice-options {
+  margin-top: 30px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+  background: rgba(255, 255, 255, 0.38);
+}
+
+.practice-options > .quick-practice-card {
+  margin-top: 0;
+}
+
+.practice-options > .routine-picker {
+  margin-top: 16px;
+}
+
+.practice-options > .chord-progression-preview {
+  margin-top: 16px;
+}
+
+.practice-options > .focus-card,
+.practice-options > #startSession {
+  margin-top: 16px;
 }
 
 .quick-practice-card h2 {
@@ -336,6 +361,10 @@ h1 {
   background: #fff;
   color: var(--ink);
   font: inherit;
+}
+
+.quick-practice-card input {
+  max-width: 84px;
 }
 
 .song-practice-card {
@@ -984,6 +1013,10 @@ footer {
 
   .quick-practice-card {
     grid-template-columns: 1fr;
+  }
+
+  .quick-practice-card input {
+    max-width: none;
   }
 
   .chord-progression-preview {

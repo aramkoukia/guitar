@@ -133,7 +133,20 @@ const REFERENCE_ART = {
   },
   chords: {
     caption: "Am–G–F–E is a useful Andalusian cadence. Keep the bass line and pulse moving through every change.",
-    picture: `<svg viewBox="0 0 220 70"><g fill="none" stroke="#fff" stroke-width="2"><rect x="10" y="19" width="42" height="34" rx="8"/><rect x="64" y="19" width="42" height="34" rx="8"/><rect x="118" y="19" width="42" height="34" rx="8"/><rect x="172" y="19" width="42" height="34" rx="8"/></g><g fill="#d49a45" font-size="15" text-anchor="middle"><text x="31" y="42">Am</text><text x="85" y="42">G</text><text x="139" y="42">F</text><text x="193" y="42">E</text></g></svg>`
+    picture: `<svg viewBox="0 0 320 120" role="img" aria-label="Am, G, F, and E guitar chord diagrams">
+      <g transform="translate(8 5)" fill="#29241f" font-size="12" text-anchor="middle">
+        <text x="36" y="12" font-weight="700">Am</text><g stroke="#29241f" fill="none"><path d="M10 18h52M10 34h52M10 50h52M10 66h52M10 82h52M10 18v64M20.4 18v64M30.8 18v64M41.2 18v64M51.6 18v64M62 18v64"/><circle cx="30.8" cy="42" r="4" fill="#bc4b38" stroke="none"/><circle cx="41.2" cy="42" r="4" fill="#bc4b38" stroke="none"/><circle cx="51.6" cy="26" r="4" fill="#bc4b38" stroke="none"/></g><g fill="#29241f" font-size="9"><text x="10" y="98">x</text><text x="20.4" y="98">o</text><text x="30.8" y="98">2</text><text x="41.2" y="98">2</text><text x="51.6" y="98">1</text><text x="62" y="98">o</text></g>
+      </g>
+      <g transform="translate(86 5)" fill="#29241f" font-size="12" text-anchor="middle">
+        <text x="36" y="12" font-weight="700">G</text><g stroke="#29241f" fill="none"><path d="M10 18h52M10 34h52M10 50h52M10 66h52M10 82h52M10 18v64M20.4 18v64M30.8 18v64M41.2 18v64M51.6 18v64M62 18v64"/><circle cx="10" cy="58" r="4" fill="#bc4b38" stroke="none"/><circle cx="20.4" cy="42" r="4" fill="#bc4b38" stroke="none"/><circle cx="62" cy="58" r="4" fill="#bc4b38" stroke="none"/></g><g fill="#29241f" font-size="9"><text x="10" y="98">3</text><text x="20.4" y="98">2</text><text x="30.8" y="98">o</text><text x="41.2" y="98">o</text><text x="51.6" y="98">o</text><text x="62" y="98">3</text></g>
+      </g>
+      <g transform="translate(164 5)" fill="#29241f" font-size="12" text-anchor="middle">
+        <text x="36" y="12" font-weight="700">F</text><g stroke="#29241f" fill="none"><path d="M10 18h52M10 34h52M10 50h52M10 66h52M10 82h52M10 18v64M20.4 18v64M30.8 18v64M41.2 18v64M51.6 18v64M62 18v64"/><path d="M10 22h52" stroke="#bc4b38" stroke-width="5"/><circle cx="20.4" cy="58" r="4" fill="#bc4b38" stroke="none"/><circle cx="30.8" cy="58" r="4" fill="#bc4b38" stroke="none"/><circle cx="41.2" cy="42" r="4" fill="#bc4b38" stroke="none"/></g><g fill="#29241f" font-size="9"><text x="10" y="98">1</text><text x="20.4" y="98">3</text><text x="30.8" y="98">3</text><text x="41.2" y="98">2</text><text x="51.6" y="98">1</text><text x="62" y="98">1</text></g>
+      </g>
+      <g transform="translate(242 5)" fill="#29241f" font-size="12" text-anchor="middle">
+        <text x="36" y="12" font-weight="700">E</text><g stroke="#29241f" fill="none"><path d="M10 18h52M10 34h52M10 50h52M10 66h52M10 82h52M10 18v64M20.4 18v64M30.8 18v64M41.2 18v64M51.6 18v64M62 18v64"/><circle cx="20.4" cy="42" r="4" fill="#bc4b38" stroke="none"/><circle cx="30.8" cy="42" r="4" fill="#bc4b38" stroke="none"/><circle cx="41.2" cy="26" r="4" fill="#bc4b38" stroke="none"/></g><g fill="#29241f" font-size="9"><text x="10" y="98">o</text><text x="20.4" y="98">2</text><text x="30.8" y="98">2</text><text x="41.2" y="98">1</text><text x="51.6" y="98">o</text><text x="62" y="98">o</text></g>
+      </g>
+    </svg>`
   },
   "left-hand": {
     caption: "Place the fingers close to the fret, use only enough pressure for a clear note, and prepare the next shape.",
@@ -184,8 +197,6 @@ const elements = {
   exerciseCategory: $("#exerciseCategory"),
   exerciseName: $("#exerciseName"),
   exerciseInstructions: $("#exerciseInstructions"),
-  exerciseReferencePicture: $("#exerciseReferencePicture"),
-  exerciseReferenceCaption: $("#exerciseReferenceCaption"),
   timerDisplay: $("#timerDisplay"),
   timerProgress: $("#timerProgress"),
   toggleTimer: $("#toggleTimer"),
@@ -326,7 +337,23 @@ function renderRoutine() {
 
     const duration = document.createElement("time");
     duration.textContent = `${exercise.minutes} min`;
-    item.append(timerButton, text, duration);
+
+    const details = document.createElement("div");
+    details.className = "routine-details";
+    const reference = REFERENCE_ART[exercise.id];
+    const picture = document.createElement("div");
+    picture.className = "routine-reference-picture";
+    picture.setAttribute("aria-hidden", "true");
+    picture.innerHTML = reference.picture;
+    const caption = document.createElement("div");
+    const captionLabel = document.createElement("strong");
+    const captionText = document.createElement("p");
+    captionLabel.textContent = "Visual reminder";
+    captionText.textContent = reference.caption;
+    caption.append(captionLabel, captionText);
+    details.append(picture, caption);
+
+    item.append(timerButton, text, duration, details);
     item.addEventListener("click", () => loadExercise(index));
     elements.routineList.append(item);
   });
@@ -336,6 +363,7 @@ function updateRoutineState() {
   document.querySelectorAll(".routine-item").forEach((item, index) => {
     item.classList.toggle("active", index === currentExercise);
     item.classList.toggle("complete", index < currentExercise);
+    item.classList.toggle("expanded", index === currentExercise);
     const timerButton = item.querySelector(".routine-timer-button");
     const exercise = sessionPlan[index];
     const isCurrentRunning = index === currentExercise && timerRunning;
@@ -354,9 +382,6 @@ function loadExercise(index) {
   elements.exerciseCategory.textContent = exercise.category;
   elements.exerciseName.textContent = exercise.name;
   elements.exerciseInstructions.textContent = exercise.instructions;
-  const reference = REFERENCE_ART[exercise.id];
-  elements.exerciseReferencePicture.innerHTML = reference.picture;
-  elements.exerciseReferenceCaption.textContent = reference.caption;
   elements.timerDisplay.textContent = formatTime(remainingSeconds);
   elements.timerProgress.style.width = "0%";
   elements.toggleTimer.textContent = "Start";

@@ -121,15 +121,15 @@ const $ = (selector) => document.querySelector(selector);
 const REFERENCE_ART = {
   warmup: {
     caption: "Keep the guitar balanced and both shoulders relaxed. Let the right-hand movement stay close to the strings.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#d49a45" stroke-width="2"/><circle cx="48" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="88" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="128" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="168" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><text x="110" y="62" text-anchor="middle" fill="#bbb2aa" font-size="10">RELAXED • EVEN • QUIET</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#bc4b38" stroke-width="2"/><circle cx="48" cy="35" r="13" fill="none" stroke="#29241f" stroke-width="2"/><circle cx="88" cy="35" r="13" fill="none" stroke="#29241f" stroke-width="2"/><circle cx="128" cy="35" r="13" fill="none" stroke="#29241f" stroke-width="2"/><circle cx="168" cy="35" r="13" fill="none" stroke="#29241f" stroke-width="2"/><text x="110" y="62" text-anchor="middle" fill="#706b64" font-size="10">RELAXED • EVEN • QUIET</text></svg>`
   },
   technique: {
     caption: "Alternate i-m consistently. The fingertips or nails should meet the string with a small, controlled motion.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M30 18v34M70 18v34M110 18v34M150 18v34M190 18v34" stroke="#777" stroke-width="2"/><path d="M30 52c25-28 55-28 80 0s55 28 80 0" fill="none" stroke="#fff" stroke-width="3"/><text x="110" y="12" text-anchor="middle" fill="#d49a45" font-size="10">i m i m i m i m</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M30 18v34M70 18v34M110 18v34M150 18v34M190 18v34" stroke="#706b64" stroke-width="2"/><path d="M30 52c25-28 55-28 80 0s55 28 80 0" fill="none" stroke="#29241f" stroke-width="3"/><text x="110" y="12" text-anchor="middle" fill="#bc4b38" font-size="10">i m i m i m i m</text></svg>`
   },
   compas: {
     caption: "Mark the pulse consistently and let the strong accents create the compás without rushing.",
-    picture: `<svg viewBox="0 0 220 70"><g fill="#fff"><circle cx="28" cy="35" r="8"/><circle cx="72" cy="35" r="5" opacity=".55"/><circle cx="116" cy="35" r="5" opacity=".55"/><circle cx="160" cy="35" r="8"/><circle cx="204" cy="35" r="5" opacity=".55"/></g><text x="28" y="62" text-anchor="middle" fill="#d49a45" font-size="10">1</text><text x="160" y="62" text-anchor="middle" fill="#d49a45" font-size="10">accent</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><g fill="#29241f"><circle cx="28" cy="35" r="8"/><circle cx="72" cy="35" r="5" opacity=".55"/><circle cx="116" cy="35" r="5" opacity=".55"/><circle cx="160" cy="35" r="8"/><circle cx="204" cy="35" r="5" opacity=".55"/></g><text x="28" y="62" text-anchor="middle" fill="#bc4b38" font-size="10">1</text><text x="160" y="62" text-anchor="middle" fill="#bc4b38" font-size="10">accent</text></svg>`
   },
   chords: {
     caption: "Am–G–F–E is a useful Andalusian cadence. Keep the bass line and pulse moving through every change.",
@@ -150,31 +150,31 @@ const REFERENCE_ART = {
   },
   "left-hand": {
     caption: "Place the fingers close to the fret, use only enough pressure for a clear note, and prepare the next shape.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M30 12v46M70 12v46M110 12v46M150 12v46M190 12v46" stroke="#777" stroke-width="2"/><g fill="#d49a45"><circle cx="70" cy="24" r="7"/><circle cx="110" cy="36" r="7"/><circle cx="150" cy="48" r="7"/></g><text x="110" y="68" text-anchor="middle" fill="#bbb2aa" font-size="10">PREPARE • PLACE • RELEASE</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M30 12v46M70 12v46M110 12v46M150 12v46M190 12v46" stroke="#706b64" stroke-width="2"/><g fill="#bc4b38"><circle cx="70" cy="24" r="7"/><circle cx="110" cy="36" r="7"/><circle cx="150" cy="48" r="7"/></g><text x="110" y="68" text-anchor="middle" fill="#706b64" font-size="10">PREPARE • PLACE • RELEASE</text></svg>`
   },
   rasgueado: {
     caption: "Let the fingers travel in sequence. Finish the pattern with a controlled chord, not excess force.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M18 48c24-34 48-34 72 0s48 34 72 0 48-34 72 0" fill="none" stroke="#fff" stroke-width="3"/><g fill="#d49a45"><circle cx="52" cy="30" r="5"/><circle cx="90" cy="24" r="5"/><circle cx="128" cy="24" r="5"/><circle cx="166" cy="30" r="5"/></g></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M18 48c24-34 48-34 72 0s48 34 72 0 48-34 72 0" fill="none" stroke="#29241f" stroke-width="3"/><g fill="#bc4b38"><circle cx="52" cy="30" r="5"/><circle cx="90" cy="24" r="5"/><circle cx="128" cy="24" r="5"/><circle cx="166" cy="30" r="5"/></g></svg>`
   },
   falseta: {
     caption: "Shape a short phrase with a clear beginning, one strong color change, and a clean ending.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M15 45c30-28 55-28 85 0s55 28 105-18" fill="none" stroke="#fff" stroke-width="3"/><circle cx="15" cy="45" r="6" fill="#d49a45"/><circle cx="205" cy="27" r="6" fill="#d49a45"/><text x="110" y="66" text-anchor="middle" fill="#bbb2aa" font-size="10">BEGIN • SHAPE • RESOLVE</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M15 45c30-28 55-28 85 0s55 28 105-18" fill="none" stroke="#29241f" stroke-width="3"/><circle cx="15" cy="45" r="6" fill="#bc4b38"/><circle cx="205" cy="27" r="6" fill="#bc4b38"/><text x="110" y="66" text-anchor="middle" fill="#706b64" font-size="10">BEGIN • SHAPE • RESOLVE</text></svg>`
   },
   repertoire: {
     caption: "Play from start to finish, then isolate only the weakest transition and repeat it musically.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M20 35h180" stroke="#777" stroke-width="2"/><g fill="#d49a45"><circle cx="20" cy="35" r="7"/><circle cx="90" cy="35" r="7"/><circle cx="160" cy="35" r="7"/><circle cx="200" cy="35" r="7"/></g><text x="110" y="62" text-anchor="middle" fill="#bbb2aa" font-size="10">START • TRANSITION • END</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M20 35h180" stroke="#706b64" stroke-width="2"/><g fill="#bc4b38"><circle cx="20" cy="35" r="7"/><circle cx="90" cy="35" r="7"/><circle cx="160" cy="35" r="7"/><circle cx="200" cy="35" r="7"/></g><text x="110" y="62" text-anchor="middle" fill="#706b64" font-size="10">START • TRANSITION • END</text></svg>`
   },
   listening: {
     caption: "Clap or hum the phrase before playing. Listen for where the accent changes and where silence matters.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#777" stroke-width="2"/><g fill="#fff"><circle cx="48" cy="35" r="6"/><circle cx="88" cy="35" r="6"/><circle cx="128" cy="35" r="11" fill="#d49a45"/><circle cx="168" cy="35" r="6"/></g><text x="110" y="62" text-anchor="middle" fill="#bbb2aa" font-size="10">HEAR • CLAP • IMITATE</text></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#706b64" stroke-width="2"/><g fill="#29241f"><circle cx="48" cy="35" r="6"/><circle cx="88" cy="35" r="6"/><circle cx="128" cy="35" r="11" fill="#bc4b38"/><circle cx="168" cy="35" r="6"/></g><text x="110" y="62" text-anchor="middle" fill="#706b64" font-size="10">HEAR • CLAP • IMITATE</text></svg>`
   },
   improvisation: {
     caption: "Use short calls and responses. Repeat a useful motif and resolve it clearly in the compás.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M20 50c22-42 42-42 64 0s42 42 64 0 42-42 52-22" fill="none" stroke="#fff" stroke-width="3"/><circle cx="84" cy="8" r="6" fill="#d49a45"/><circle cx="148" cy="50" r="6" fill="#d49a45"/></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M20 50c22-42 42-42 64 0s42 42 64 0 42-42 52-22" fill="none" stroke="#29241f" stroke-width="3"/><circle cx="84" cy="8" r="6" fill="#bc4b38"/><circle cx="148" cy="50" r="6" fill="#bc4b38"/></svg>`
   },
   cooldown: {
     caption: "Slow down, listen for an even tone, and write one useful improvement for next time.",
-    picture: `<svg viewBox="0 0 220 70"><path d="M30 35h160" stroke="#777" stroke-width="2"/><circle cx="110" cy="35" r="24" fill="none" stroke="#d49a45" stroke-width="3"/><circle cx="110" cy="35" r="5" fill="#fff"/></svg>`
+    picture: `<svg viewBox="0 0 220 70"><path d="M30 35h160" stroke="#706b64" stroke-width="2"/><circle cx="110" cy="35" r="24" fill="none" stroke="#bc4b38" stroke-width="3"/><circle cx="110" cy="35" r="5" fill="#29241f"/></svg>`
   }
 };
 
@@ -216,6 +216,22 @@ let remainingSeconds = 0;
 let exerciseSeconds = 0;
 let timerId = null;
 let timerRunning = false;
+let audioContext = null;
+let activeAudioSources = [];
+
+const SOUND_PRESETS = {
+  warmup: ["open", "open", "open", "open"],
+  technique: ["alternation", "alternation", "alternation", "alternation"],
+  compas: ["pulse", "pulse", "pulse", "pulse", "pulse", "pulse", "pulse", "pulse"],
+  chords: ["chord-am", "chord-g", "chord-f", "chord-e"],
+  "left-hand": ["chord-am", "chord-g", "chord-am", "chord-e"],
+  rasgueado: ["rasgueado", "rasgueado", "rasgueado", "rasgueado"],
+  falseta: ["phrase", "phrase", "phrase", "phrase"],
+  repertoire: ["phrase", "chord-am", "phrase", "chord-e"],
+  listening: ["accent", "accent", "accent", "accent"],
+  improvisation: ["call", "response", "call", "response"],
+  cooldown: ["open", "open", "open"]
+};
 
 function getFocus() {
   return DAY_FOCUS[(new Date().getDay() + 6) % 7];
@@ -351,6 +367,18 @@ function renderRoutine() {
     captionLabel.textContent = "Visual reminder";
     captionText.textContent = reference.caption;
     caption.append(captionLabel, captionText);
+    const audioButton = document.createElement("button");
+    audioButton.type = "button";
+    audioButton.className = "reference-audio-button";
+    audioButton.textContent = "Play reference sound";
+    audioButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      playReferenceSound(exercise.id, audioButton);
+    });
+    const audioNote = document.createElement("span");
+    audioNote.className = "reference-audio-note";
+    audioNote.textContent = "Short, locally generated example";
+    caption.append(audioButton, audioNote);
     details.append(picture, caption);
 
     item.append(timerButton, text, duration, details);
@@ -370,6 +398,119 @@ function updateRoutineState() {
     timerButton.textContent = isCurrentRunning ? "Ⅱ" : "▶";
     timerButton.setAttribute("aria-label", `${isCurrentRunning ? "Pause" : "Start"} ${exercise.name}`);
   });
+}
+
+function getAudioContext() {
+  if (!audioContext) {
+    const AudioContext = window.AudioContext || window.webkitAudioContext;
+    audioContext = new AudioContext();
+  }
+  if (audioContext.state === "suspended") {
+    audioContext.resume();
+  }
+  return audioContext;
+}
+
+function scheduleTone(context, frequency, start, duration, volume = 0.08, type = "sine") {
+  const oscillator = context.createOscillator();
+  const gain = context.createGain();
+  oscillator.type = type;
+  oscillator.frequency.setValueAtTime(frequency, start);
+  gain.gain.setValueAtTime(0.0001, start);
+  gain.gain.exponentialRampToValueAtTime(volume, start + 0.015);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  oscillator.connect(gain);
+  gain.connect(context.destination);
+  oscillator.start(start);
+  oscillator.stop(start + duration + 0.02);
+  activeAudioSources.push(oscillator);
+  oscillator.addEventListener("ended", () => {
+    activeAudioSources = activeAudioSources.filter((source) => source !== oscillator);
+  });
+}
+
+function scheduleChord(context, frequencies, start, duration) {
+  frequencies.forEach((frequency, index) => {
+    scheduleTone(context, frequency, start + index * 0.018, duration, 0.045, "triangle");
+  });
+}
+
+function scheduleNoise(context, start, duration, volume = 0.03) {
+  const buffer = context.createBuffer(1, context.sampleRate * duration, context.sampleRate);
+  const data = buffer.getChannelData(0);
+  for (let index = 0; index < data.length; index += 1) {
+    data[index] = (Math.random() * 2 - 1) * (1 - index / data.length);
+  }
+  const source = context.createBufferSource();
+  const gain = context.createGain();
+  source.buffer = buffer;
+  gain.gain.setValueAtTime(volume, start);
+  gain.gain.exponentialRampToValueAtTime(0.0001, start + duration);
+  source.connect(gain);
+  gain.connect(context.destination);
+  source.start(start);
+  source.stop(start + duration);
+  activeAudioSources.push(source);
+  source.addEventListener("ended", () => {
+    activeAudioSources = activeAudioSources.filter((item) => item !== source);
+  });
+}
+
+function playReferenceSound(exerciseId, button) {
+  const context = getAudioContext();
+  activeAudioSources.forEach((source) => {
+    try {
+      source.stop();
+    } catch (_) {
+      // A source may already have ended.
+    }
+  });
+  activeAudioSources = [];
+
+  const now = context.currentTime + 0.05;
+  const presets = SOUND_PRESETS[exerciseId] || ["open"];
+  const chords = {
+    "chord-am": [220, 261.63, 329.63, 440],
+    "chord-g": [196, 246.94, 293.66, 392],
+    "chord-f": [174.61, 220, 261.63, 349.23],
+    "chord-e": [164.81, 207.65, 246.94, 329.63]
+  };
+
+  presets.forEach((preset, index) => {
+    const start = now + index * 0.55;
+    if (preset.startsWith("chord-")) {
+      scheduleChord(context, chords[preset], start, 0.42);
+    } else if (preset === "rasgueado") {
+      scheduleNoise(context, start, 0.28, 0.035);
+      scheduleTone(context, 196, start + 0.03, 0.22, 0.035, "triangle");
+    } else if (preset === "pulse") {
+      scheduleTone(context, 110, start, 0.11, 0.08, "sine");
+    } else if (preset === "accent") {
+      scheduleTone(context, index % 2 === 0 ? 330 : 220, start, 0.16, index % 2 === 0 ? 0.1 : 0.055, "triangle");
+    } else if (preset === "phrase") {
+      scheduleTone(context, 329.63, start, 0.18, 0.06, "triangle");
+      scheduleTone(context, 392, start + 0.19, 0.22, 0.055, "triangle");
+    } else if (preset === "call") {
+      scheduleTone(context, 293.66, start, 0.18, 0.06, "triangle");
+      scheduleTone(context, 349.23, start + 0.2, 0.18, 0.06, "triangle");
+    } else if (preset === "response") {
+      scheduleTone(context, 349.23, start, 0.16, 0.055, "triangle");
+      scheduleTone(context, 293.66, start + 0.18, 0.22, 0.06, "triangle");
+    } else if (preset === "alternation") {
+      scheduleTone(context, 329.63, start, 0.14, 0.06, "triangle");
+      scheduleTone(context, 392, start + 0.16, 0.14, 0.06, "triangle");
+    } else {
+      scheduleTone(context, 196, start, 0.34, 0.055, "triangle");
+      scheduleTone(context, 246.94, start + 0.08, 0.34, 0.045, "triangle");
+    }
+  });
+
+  button.textContent = "Playing reference…";
+  button.disabled = true;
+  window.setTimeout(() => {
+    button.textContent = "Play reference sound";
+    button.disabled = false;
+  }, presets.length * 550 + 500);
 }
 
 function loadExercise(index) {

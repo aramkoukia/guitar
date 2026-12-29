@@ -312,21 +312,45 @@ h1 {
   background: rgba(255, 255, 255, 0.38);
 }
 
+.practice-options-heading {
+  margin-bottom: 18px;
+}
+
+.practice-options-heading h2,
+.full-routine-heading h2 {
+  margin: 8px 0;
+  font-family: Georgia, "Times New Roman", serif;
+  font-size: clamp(1.8rem, 4vw, 2.6rem);
+  font-weight: 400;
+}
+
+.full-routine-card {
+  margin-top: 16px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background: #fff;
+  box-shadow: var(--shadow);
+}
+
+.full-routine-heading p {
+  color: var(--muted);
+  font-size: 0.82rem;
+}
+
 .practice-options > .quick-practice-card {
   margin-top: 0;
 }
 
-.practice-options > .routine-picker {
+.full-routine-card .routine-picker,
+.full-routine-card .chord-progression-preview,
+.full-routine-card .focus-card,
+.full-routine-card #startSession {
   margin-top: 16px;
 }
 
-.practice-options > .chord-progression-preview {
-  margin-top: 16px;
-}
-
-.practice-options > .focus-card,
-.practice-options > #startSession {
-  margin-top: 16px;
+.full-routine-card .duration-heading {
+  margin-top: 24px;
 }
 
 .quick-practice-card h2 {

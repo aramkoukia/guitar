@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A daily flamenco guitar practice planner with timers and complete routines.">
   <title>Flamenco Daily Practice</title>
-  <link rel="stylesheet" href="styles.css?v=20261229-grouped">
+  <link rel="stylesheet" href="styles.css?v=20261229-intuitive">
 </head>
 <body>
   <header class="site-header">
@@ -23,29 +23,13 @@
     <section class="setup-panel" id="setupPanel" aria-labelledby="setupTitle">
       <div class="eyebrow">Your daily ritual</div>
       <h1 id="setupTitle">Play with purpose.</h1>
-      <p class="intro">Choose a session length and get a balanced flamenco routine covering technique, rhythm, rasgueado, repertoire, listening, and musical expression.</p>
-
-      <div class="duration-heading">
-        <h2>How long will you practice?</h2>
-        <span id="dayLabel"></span>
-      </div>
-      <div class="duration-options" role="group" aria-label="Practice duration">
-        <button class="duration-option" data-minutes="15" type="button"><strong>15</strong><span>min</span></button>
-        <button class="duration-option selected" data-minutes="30" type="button"><strong>30</strong><span>min</span></button>
-        <button class="duration-option" data-minutes="45" type="button"><strong>45</strong><span>min</span></button>
-        <button class="duration-option" data-minutes="60" type="button"><strong>60</strong><span>min</span></button>
-      </div>
-
-      <label class="custom-duration" for="customMinutes">
-        <span>Custom duration</span>
-        <span class="custom-input-wrap">
-          <input id="customMinutes" type="number" min="15" max="120" value="30" inputmode="numeric">
-          <span>min</span>
-        </span>
-      </label>
-      <p class="custom-help">Choose 15–120 minutes. Sessions under 15 minutes do not allow every practice area.</p>
+      <p class="intro">Choose one exercise, practice a song, or build a balanced routine covering technique, rhythm, rasgueado, repertoire, listening, and musical expression.</p>
 
       <div class="practice-options">
+      <div class="practice-options-heading">
+        <span class="eyebrow">Practice options</span>
+        <h2>How do you want to practice?</h2>
+      </div>
       <div class="quick-practice-card">
         <div>
           <span class="eyebrow">Quick practice</span>
@@ -80,6 +64,30 @@
         <button class="primary-button" id="startSongPractice" type="button">Start song practice</button>
       </div>
 
+      <div class="full-routine-card">
+      <div class="full-routine-heading">
+        <span class="eyebrow">Full balanced routine</span>
+        <h2>Build a complete session</h2>
+        <p>Choose a length, daily emphasis, and chord progression for the full routine.</p>
+      </div>
+      <div class="duration-heading">
+        <h3>How long will you practice?</h3>
+        <span id="dayLabel"></span>
+      </div>
+      <div class="duration-options" role="group" aria-label="Practice duration">
+        <button class="duration-option" data-minutes="15" type="button"><strong>15</strong><span>min</span></button>
+        <button class="duration-option selected" data-minutes="30" type="button"><strong>30</strong><span>min</span></button>
+        <button class="duration-option" data-minutes="45" type="button"><strong>45</strong><span>min</span></button>
+        <button class="duration-option" data-minutes="60" type="button"><strong>60</strong><span>min</span></button>
+      </div>
+      <label class="custom-duration" for="customMinutes">
+        <span>Custom duration</span>
+        <span class="custom-input-wrap">
+          <input id="customMinutes" type="number" min="15" max="120" value="30" inputmode="numeric">
+          <span>min</span>
+        </span>
+      </label>
+      <p class="custom-help">Choose 15–120 minutes. Sessions under 15 minutes do not allow every practice area.</p>
       <label class="routine-picker" for="routineSelect">
         <span>
           <strong>Full practice routine</strong>
@@ -117,17 +125,18 @@
         <span aria-hidden="true">→</span>
       </button>
       </div>
+      </div>
     </section>
 
     <section class="session-panel hidden" id="sessionPanel" aria-labelledby="sessionTitle">
       <div class="session-topline">
-        <button class="text-button" id="backButton" type="button">← Change duration</button>
+        <button class="text-button" id="backButton" type="button">← Choose another practice</button>
         <span id="sessionDate"></span>
       </div>
 
       <div class="session-heading">
         <div>
-          <div class="eyebrow">Today's practice</div>
+          <div class="eyebrow" id="sessionTypeLabel">Today's practice</div>
           <h1 id="sessionTitle">Balanced session</h1>
           <p id="sessionSummary"></p>
           <p class="session-chord-progression" id="sessionChordProgression"></p>
@@ -151,8 +160,8 @@
     <p>Made for daily practice. Progress comes from consistency, not from playing fast.</p>
   </footer>
 
-  <script src="practice-data.js?v=20261229-grouped"></script>
-  <script src="audio.js?v=20261229-grouped"></script>
-  <script src="app.js?v=20261229-grouped"></script>
+  <script src="practice-data.js?v=20261229-intuitive"></script>
+  <script src="audio.js?v=20261229-intuitive"></script>
+  <script src="app.js?v=20261229-intuitive"></script>
 </body>
 </html>

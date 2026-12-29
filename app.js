@@ -24,6 +24,7 @@ const elements = {
   sessionTitle: $("#sessionTitle"),
   sessionSummary: $("#sessionSummary"),
   sessionChordProgression: $("#sessionChordProgression"),
+  sessionTypeLabel: $("#sessionTypeLabel"),
   sessionMinutes: $("#sessionMinutes"),
   routineList: $("#routineList"),
   finishSession: $("#finishSession"),
@@ -203,11 +204,12 @@ function buildSession() {
     sessionPlan,
     focus.name,
     `${focus.name} is the selected emphasis. The session contains ${sessionPlan.length} practice blocks, each with its own timer.`,
-    `Chord block: ${CHORD_PROGRESSIONS[selectedChordProgression].chords} — ${CHORD_PROGRESSIONS[selectedChordProgression].name}`
+    `Chord block: ${CHORD_PROGRESSIONS[selectedChordProgression].chords} — ${CHORD_PROGRESSIONS[selectedChordProgression].name}`,
+    "Full practice routine"
   );
 }
 
-function startConfiguredSession(plan, title, summary, chordSummary) {
+function startConfiguredSession(plan, title, summary, chordSummary, typeLabel) {
   sessionPlan = plan;
   currentExercise = 0;
   elements.sessionTitle.textContent = title;
@@ -215,6 +217,7 @@ function startConfiguredSession(plan, title, summary, chordSummary) {
   elements.sessionMinutes.textContent = sessionPlan.reduce((total, exercise) => total + exercise.minutes, 0);
   elements.sessionSummary.textContent = summary;
   elements.sessionChordProgression.textContent = chordSummary || "";
+  elements.sessionTypeLabel.textContent = typeLabel || "Practice";
   elements.setupPanel.classList.add("hidden");
   elements.sessionPanel.classList.remove("hidden");
   elements.saveMessage.textContent = "";
@@ -478,7 +481,8 @@ elements.startQuickExercise.addEventListener("click", () => {
     plan,
     exercise.name,
     `Quick practice: ${exercise.category}. Play for ${minutes} minutes, then stop or repeat with a clearer goal.`,
-    exercise.id === "chords" ? `Chord block: ${plan[0].progression.chords} — ${plan[0].progression.name}` : ""
+    exercise.id === "chords" ? `Chord block: ${plan[0].progression.chords} — ${plan[0].progression.name}` : "",
+    "Quick practice"
   );
 });
 
@@ -498,7 +502,8 @@ elements.startSongPractice.addEventListener("click", () => {
     plan,
     song.title,
     `${song.style}. Chords: ${song.chords}.`,
-    `Song progression: ${song.chords}`
+    `Song progression: ${song.chords}`,
+    "Song practice"
   );
 });
 

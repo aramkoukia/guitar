@@ -17,11 +17,42 @@
     { id: "left-hand", category: "Left hand", name: "Left-hand chord changes", instructions: "Practice changes between Am, G, F, and E one pair at a time. Lift just before the beat, place fingers together, and minimize motion while keeping every note clear.", weight: 2 },
     { id: "rasgueado", category: "Rasgueado", name: "Controlled right-hand patterns", instructions: "Practice a small rasgueado pattern slowly. Let each finger strike in sequence, release excess tension, and finish with a controlled chord.", weight: 2 },
     { id: "falseta", category: "Falseta", name: "Phrase shaping", instructions: "Choose one short falseta or pattern. Repeat it in small phrases, then vary dynamics and pauses without losing the compás.", weight: 2 },
+    { id: "melody", category: "Melody", name: "Melodic phrasing and scale shapes", instructions: "Choose one short scale or melodic fragment. Play it slowly, sing or hum the phrase, and repeat it with clean shifts and a clear beginning and ending.", weight: 1 },
     { id: "repertoire", category: "Repertoire", name: "Complete musical form", instructions: "Play a chosen piece or section from beginning to end. Mark the weakest transition and repeat it once with full musical intention.", weight: 2 },
     { id: "listening", category: "Listening", name: "Active listening and imitation", instructions: "Listen to or recall a recorded flamenco phrase. Hum or clap its rhythm, identify the accents, and imitate one short idea on the guitar.", weight: 1 },
     { id: "improvisation", category: "Improvisation", name: "Rhythmic idea and response", instructions: "Use a simple compás and improvise short calls and responses. Leave space, repeat useful motifs, and resolve cleanly on the final beat.", weight: 1 },
     { id: "cooldown", category: "Cool-down", name: "Slow review and reflection", instructions: "Play one phrase very slowly, listen for tone and release, then note one useful improvement for the next session.", weight: 1 }
   ];
+
+  const CHORD_PROGRESSIONS = [
+    { name: "Andalusian cadence", chords: "Am–G–F–E" },
+    { name: "Minor loop", chords: "Am–F–C–G" },
+    { name: "Major-to-minor cadence", chords: "Am–G–F–G" },
+    { name: "Open minor cadence", chords: "Em–G–D–C" },
+    { name: "Flamenco turnaround", chords: "Am–F–G–E" },
+    { name: "Classic pop loop", chords: "Am–Dm–G–C" },
+    { name: "Descending-four loop", chords: "Dm–G–C–F" },
+    { name: "Minor pendulum", chords: "Am–E–Am–E" },
+    { name: "Andalusian with dominant", chords: "Am–G–F–E7" },
+    { name: "Minor turnaround", chords: "Dm–Am–E–Am" },
+    { name: "Four-chord rotation", chords: "Am–C–G–F" },
+    { name: "Open major loop", chords: "Em–C–G–D" }
+  ];
+
+  const VIDEO_REFERENCES = {
+    warmup: { id: "64rs1a6ONbU", title: "Right-way flamenco guitar warm-up" },
+    technique: { id: "oAGo_9lOInQ", title: "Picado exercise and speed drill" },
+    compas: { id: "ae6IZEKY59A", title: "Soleá 12-beat compás" },
+    chords: { id: "SxiOUubY9Yo", title: "Spanish chord progressions" },
+    "left-hand": { id: "s34ZfzrMxp0", title: "Left-hand finger independence" },
+    rasgueado: { id: "gFuQxgOckzg", title: "Rasgueado tutorial" },
+    falseta: { id: "j-B3y7kRzcA", title: "Bulería falseta lesson" },
+    melody: { id: "NXVmUIFmuPo", title: "Easy flamenco guitar melody" },
+    repertoire: { id: "rFAawAu1_J0", title: "Step-by-step flamenco guitar tutorial" },
+    listening: { id: "1xI1GMBk10M", title: "Andalusian cadence example" },
+    improvisation: { id: "dHDvhuIB7AI", title: "Spanish guitar improvisation lesson" },
+    cooldown: { id: "64rs1a6ONbU", title: "Flamenco guitar warm-up and control" }
+  };
 
   const REFERENCE_ART = {
     warmup: {
@@ -49,10 +80,11 @@
     rasgueado: { caption: "Let the fingers travel in sequence. Finish the pattern with a controlled chord, not excess force.", picture: `<svg viewBox="0 0 220 70"><path d="M18 48c24-34 48-34 72 0s48 34 72 0 48-34 72 0" fill="none" stroke="#29241f" stroke-width="3"/><g fill="#bc4b38"><circle cx="52" cy="30" r="5"/><circle cx="90" cy="24" r="5"/><circle cx="128" cy="24" r="5"/><circle cx="166" cy="30" r="5"/></g></svg>` },
     falseta: { caption: "Shape a short phrase with a clear beginning, one strong color change, and a clean ending.", picture: `<svg viewBox="0 0 220 70"><path d="M15 45c30-28 55-28 85 0s55 28 105-18" fill="none" stroke="#29241f" stroke-width="3"/><circle cx="15" cy="45" r="6" fill="#bc4b38"/><circle cx="205" cy="27" r="6" fill="#bc4b38"/><text x="110" y="66" text-anchor="middle" fill="#706b64" font-size="10">BEGIN • SHAPE • RESOLVE</text></svg>` },
     repertoire: { caption: "Play from start to finish, then isolate only the weakest transition and repeat it musically.", picture: `<svg viewBox="0 0 220 70"><path d="M20 35h180" stroke="#706b64" stroke-width="2"/><g fill="#bc4b38"><circle cx="20" cy="35" r="7"/><circle cx="90" cy="35" r="7"/><circle cx="160" cy="35" r="7"/><circle cx="200" cy="35" r="7"/></g><text x="110" y="62" text-anchor="middle" fill="#706b64" font-size="10">START • TRANSITION • END</text></svg>` },
+    melody: { caption: "Hum or sing the line first, then play the same contour with clean shifts and an intentional ending.", picture: `<svg viewBox="0 0 220 70"><path d="M20 48c25-40 45-40 70 0s45 40 70 0 45-40 40-34" fill="none" stroke="#29241f" stroke-width="3"/><g fill="#bc4b38"><circle cx="55" cy="20" r="6"/><circle cx="125" cy="48" r="6"/><circle cx="180" cy="14" r="6"/></g><text x="110" y="66" text-anchor="middle" fill="#706b64" font-size="10">SING • PLACE • RESOLVE</text></svg>` },
     listening: { caption: "Clap or hum the phrase before playing. Listen for where the accent changes and where silence matters.", picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#706b64" stroke-width="2"/><g fill="#29241f"><circle cx="48" cy="35" r="6"/><circle cx="88" cy="35" r="6"/><circle cx="128" cy="35" r="11" fill="#bc4b38"/><circle cx="168" cy="35" r="6"/></g><text x="110" y="62" text-anchor="middle" fill="#706b64" font-size="10">HEAR • CLAP • IMITATE</text></svg>` },
     improvisation: { caption: "Use short calls and responses. Repeat a useful motif and resolve it clearly in the compás.", picture: `<svg viewBox="0 0 220 70"><path d="M20 50c22-42 42-42 64 0s42 42 64 0 42-42 52-22" fill="none" stroke="#29241f" stroke-width="3"/><circle cx="84" cy="8" r="6" fill="#bc4b38"/><circle cx="148" cy="50" r="6" fill="#bc4b38"/></svg>` },
     cooldown: { caption: "Slow down, listen for an even tone, and write one useful improvement for next time.", picture: `<svg viewBox="0 0 220 70"><path d="M30 35h160" stroke="#706b64" stroke-width="2"/><circle cx="110" cy="35" r="24" fill="none" stroke="#bc4b38" stroke-width="3"/><circle cx="110" cy="35" r="5" fill="#29241f"/></svg>` }
   };
 
-  window.FlamencoPracticeData = { DAY_FOCUS, EXERCISES, REFERENCE_ART };
+  window.FlamencoPracticeData = { DAY_FOCUS, EXERCISES, CHORD_PROGRESSIONS, VIDEO_REFERENCES, REFERENCE_ART };
 })();

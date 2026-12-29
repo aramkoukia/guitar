@@ -1,4 +1,4 @@
-const { DAY_FOCUS, EXERCISES, REFERENCE_ART } = window.FlamencoPracticeData;
+const { DAY_FOCUS, EXERCISES, CHORD_PROGRESSIONS, VIDEO_REFERENCES, REFERENCE_ART } = window.FlamencoPracticeData;
 const $ = (selector) => document.querySelector(selector);
 
 const elements = {
@@ -6,6 +6,7 @@ const elements = {
   sessionPanel: $("#sessionPanel"),
   dayLabel: $("#dayLabel"),
   routineSelect: $("#routineSelect"),
+  chordProgressionSelect: $("#chordProgressionSelect"),
   focusLabel: $("#focusLabel"),
   focusName: $("#focusName"),
   focusDescription: $("#focusDescription"),
@@ -24,6 +25,7 @@ const elements = {
 
 let selectedMinutes = 30;
 let selectedRoutine = null;
+let selectedChordProgression = 0;
 let sessionPlan = [];
 let currentExercise = 0;
 let remainingSeconds = 0;
@@ -61,6 +63,15 @@ function updateFocusCard() {
   elements.focusDescription.textContent = focus.description;
   elements.routineSelect.setAttribute("aria-label", `Selected routine: ${focus.name}`);
   elements.headerStat.textContent = "Practice today • " + formatDate(new Date()).split(",")[0];
+}
+
+function populateChordProgressions() {
+  CHORD_PROGRESSIONS.forEach((progression, index) => {
+    const option = document.createElement("option");
+    option.value = index;
+    option.textContent = `${progression.chords} — ${progression.name}`;
+    elements.chordProgressionSelect.append(option);
+  });
 }
 
 function selectDuration(minutes) {
@@ -103,7 +114,10 @@ function allocateDurations(totalMinutes) {
 
 function buildSession() {
   const focus = getSelectedFocus();
-  sessionPlan = allocateDurations(selectedMinutes);
+  sessionPlan = allocateDurations(selectedMinutes).map((exercise) => ({
+    ...exercise,
+    progression: exercise.id === "chords" ? CHORD_PROGRESSIONS[selectedChordProgression] : null
+  }));
   currentExercise = 0;
   elements.sessionTitle.textContent = focus.name;
   elements.sessionDate.textContent = formatDate(new Date());
@@ -148,7 +162,9 @@ function renderRoutine() {
     const instructions = document.createElement("p");
     title.textContent = exercise.name;
     category.textContent = exercise.category;
-    instructions.textContent = exercise.instructions;
+    instructions.textContent = exercise.id === "chords"
+      ? `${exercise.instructions} Practice ${exercise.progression.chords}, the ${exercise.progression.name}.`
+      : exercise.instructions;
     text.append(title, category, instructions);
 
     const duration = document.createElement("div");
@@ -174,6 +190,37 @@ function renderRoutine() {
     captionLabel.textContent = "Visual reminder";
     captionText.textContent = reference.caption;
     caption.append(captionLabel, captionText);
+    if (exercise.id === "chords") {
+      const progressionLabel = document.createElement("strong");
+      const progressionText = document.createElement("p");
+      progressionLabel.textContent = "Selected progression";
+      progressionText.textContent = `${exercise.progression.chords} — ${exercise.progression.name}`;
+      caption.append(progressionLabel, progressionText);
+    }
+    const video = VIDEO_REFERENCES[exercise.id];
+    const videoButton = document.createElement("button");
+    videoButton.type = "button";
+    videoButton.className = "reference-video-button";
+    videoButton.textContent = `Watch reference: ${video.title}`;
+    videoButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      const existing = details.querySelector("iframe");
+      if (existing) {
+        existing.remove();
+        videoButton.textContent = `Watch reference: ${video.title}`;
+        return;
+      }
+      const frame = document.createElement("iframe");
+      frame.src = `https://www.youtube-nocookie.com/embed/${video.id}`;
+      frame.title = video.title;
+      frame.allow = "accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture";
+      frame.referrerPolicy = "strict-origin-when-cross-origin";
+      frame.allowFullscreen = true;
+      frame.loading = "lazy";
+      details.append(frame);
+      videoButton.textContent = "Close reference video";
+    });
+    caption.append(videoButton);
     const audioButton = document.createElement("button");
     audioButton.type = "button";
     audioButton.className = "reference-audio-button";
@@ -299,6 +346,10 @@ elements.routineSelect.addEventListener("change", (event) => {
   updateFocusCard();
 });
 
+elements.chordProgressionSelect.addEventListener("change", (event) => {
+  selectedChordProgression = Number(event.target.value);
+});
+
 elements.startSession.addEventListener("click", buildSession);
 elements.backButton.addEventListener("click", () => {
   stopTimer();
@@ -311,3 +362,4 @@ elements.backButton.addEventListener("click", () => {
 elements.finishSession.addEventListener("click", finishSession);
 
 updateFocusCard();
+populateChordProgressions();

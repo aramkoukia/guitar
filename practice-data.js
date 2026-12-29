@@ -25,18 +25,18 @@
   ];
 
   const CHORD_PROGRESSIONS = [
-    { name: "Andalusian cadence", chords: "Am–G–F–E" },
-    { name: "Minor loop", chords: "Am–F–C–G" },
-    { name: "Major-to-minor cadence", chords: "Am–G–F–G" },
-    { name: "Open minor cadence", chords: "Em–G–D–C" },
-    { name: "Flamenco turnaround", chords: "Am–F–G–E" },
-    { name: "Classic pop loop", chords: "Am–Dm–G–C" },
-    { name: "Descending-four loop", chords: "Dm–G–C–F" },
-    { name: "Minor pendulum", chords: "Am–E–Am–E" },
-    { name: "Andalusian with dominant", chords: "Am–G–F–E7" },
-    { name: "Minor turnaround", chords: "Dm–Am–E–Am" },
-    { name: "Four-chord rotation", chords: "Am–C–G–F" },
-    { name: "Open major loop", chords: "Em–C–G–D" }
+    { name: "Andalusian cadence", chords: "Am–G–F–E", style: "Spanish/Andalusian cadence used in flamenco, pop, and other modal music.", rhythm: "Works with a steady 4/4 pulse or a free intro; add flamenco feel through accents and rasgueado." },
+    { name: "Minor loop", chords: "Am–F–C–G", style: "A modern minor-loop that can feel pop, rock, ballad, or modal Spanish.", rhythm: "Common in an even 4/4 pulse; arpeggiate or strum with a gentle backbeat." },
+    { name: "Major-to-minor cadence", chords: "Am–G–F–G", style: "A compact modal progression used in Spanish-influenced songs and acoustic folk.", rhythm: "Try a steady 4/4 or 3/4 feel, keeping the G as a brief turning point." },
+    { name: "Open minor cadence", chords: "Em–G–D–C", style: "An open, emotional loop common in rock, pop, folk, and acoustic ballads.", rhythm: "Usually even 4/4; use space and dynamics instead of speed." },
+    { name: "Flamenco turnaround", chords: "Am–F–G–E", style: "A recognizable flamenco/Spanish turnaround, though it also appears in pop and rock.", rhythm: "Can sit over a free or steady pulse; use the E to create a strong return." },
+    { name: "Classic pop loop", chords: "Am–Dm–G–C", style: "A widely used pop, folk, and acoustic ballad progression.", rhythm: "Usually 4/4 with a regular backbeat or a calm arpeggio." },
+    { name: "Descending-four loop", chords: "Dm–G–C–F", style: "A common descending four-chord loop heard in pop, jazz-influenced songs, and folk.", rhythm: "Keep a clear 4/4 pulse; let the bass motion carry the phrase." },
+    { name: "Minor pendulum", chords: "Am–E–Am–E", style: "A simple minor tonality used for a repeated riff, traditional-style song, or dramatic refrain.", rhythm: "Works with a steady pulse or a repeated 12-beat accent pattern." },
+    { name: "Andalusian with dominant", chords: "Am–G–F–E7", style: "The classic Andalusian cadence with a stronger dominant pull into Am.", rhythm: "Use a free intro or a steady 4/4; the E7 makes the return feel more decisive." },
+    { name: "Minor turnaround", chords: "Dm–Am–E–Am", style: "A minor turnaround found in Spanish, folk, and traditional-style music.", rhythm: "A slow 4/4 or free pulse works; emphasize the move through E back to Am." },
+    { name: "Four-chord rotation", chords: "Am–C–G–F", style: "A broadly used pop and acoustic progression with a bright, open feel.", rhythm: "Usually 4/4; strum evenly or use an arpeggio." },
+    { name: "Open major loop", chords: "Em–C–G–D", style: "A common major/minor acoustic loop used in pop, folk, and rock.", rhythm: "Usually 4/4 with a strong downbeat and clear bass movement." }
   ];
 
   const VIDEO_REFERENCES = {

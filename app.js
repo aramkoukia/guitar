@@ -7,6 +7,7 @@ const elements = {
   dayLabel: $("#dayLabel"),
   routineSelect: $("#routineSelect"),
   chordProgressionSelect: $("#chordProgressionSelect"),
+  chordProgressionPreview: $("#chordProgressionPreview"),
   focusLabel: $("#focusLabel"),
   focusName: $("#focusName"),
   focusDescription: $("#focusDescription"),
@@ -73,6 +74,53 @@ function populateChordProgressions() {
     option.textContent = `${progression.chords} — ${progression.name}`;
     elements.chordProgressionSelect.append(option);
   });
+}
+
+const CHORD_FINGERINGS = {
+  Am: ["x", "0", "2", "2", "1", "0"],
+  G: ["3", "2", "0", "0", "0", "3"],
+  F: ["1", "3", "3", "2", "1", "1"],
+  E: ["0", "2", "2", "1", "0", "0"],
+  E7: ["0", "2", "0", "1", "0", "0"],
+  Dm: ["x", "x", "0", "2", "3", "1"],
+  C: ["x", "3", "2", "0", "1", "0"],
+  D: ["x", "x", "0", "2", "3", "2"],
+  Em: ["0", "2", "2", "0", "0", "0"]
+};
+
+function buildChordDiagram(chords) {
+  const names = chords.split("–");
+  const width = 84;
+  return `<svg viewBox="0 0 ${width * names.length} 118" role="img" aria-label="${names.join(", ")} chord diagrams">
+    ${names.map((name, index) => {
+      const x = index * width + 8;
+      const frets = CHORD_FINGERINGS[name];
+      const strings = frets.map((fret, stringIndex) => {
+        const sx = x + 12 + stringIndex * 10;
+        if (fret === "x") return `<text x="${sx}" y="30" text-anchor="middle" font-size="8">x</text>`;
+        if (fret === "0") return `<text x="${sx}" y="30" text-anchor="middle" font-size="8">o</text>`;
+        const fy = 42 + (Number(fret) - 1) * 11;
+        return `<circle cx="${sx}" cy="${fy}" r="4" fill="#bc4b38"/>`;
+      }).join("");
+      const grid = Array.from({ length: 5 }, (_, row) =>
+        `<path d="M${x + 12} ${42 + row * 11}h50" stroke="#29241f" stroke-width="1"/>`
+      ).join("") + Array.from({ length: 6 }, (_, col) =>
+        `<path d="M${x + 12 + col * 10} 42v44" stroke="#29241f" stroke-width="1"/>`
+      ).join("");
+      return `<g><text x="${x + 37}" y="13" text-anchor="middle" font-size="12" font-weight="700">${name}</text>${grid}${strings}<text x="${x + 37}" y="108" text-anchor="middle" font-size="8" fill="#706b64">${name}</text></g>`;
+    }).join("")}
+  </svg>`;
+}
+
+function updateChordProgressionPreview() {
+  const progression = CHORD_PROGRESSIONS[selectedChordProgression];
+  elements.chordProgressionPreview.replaceChildren();
+  const diagrams = document.createElement("div");
+  diagrams.className = "chord-diagram-row";
+  diagrams.innerHTML = buildChordDiagram(progression.chords);
+  const explanation = document.createElement("p");
+  explanation.innerHTML = `<strong>${progression.chords} — ${progression.name}</strong><br>${progression.style} ${progression.rhythm}`;
+  elements.chordProgressionPreview.append(diagrams, explanation);
 }
 
 function selectDuration(minutes) {
@@ -194,7 +242,9 @@ function renderRoutine() {
     const picture = document.createElement("div");
     picture.className = "routine-reference-picture";
     picture.setAttribute("aria-hidden", "true");
-    picture.innerHTML = reference.picture;
+    picture.innerHTML = exercise.id === "chords"
+      ? buildChordDiagram(exercise.progression.chords)
+      : reference.picture;
     const caption = document.createElement("div");
     const captionLabel = document.createElement("strong");
     const captionText = document.createElement("p");
@@ -358,6 +408,7 @@ elements.routineSelect.addEventListener("change", (event) => {
 
 elements.chordProgressionSelect.addEventListener("change", (event) => {
   selectedChordProgression = Number(event.target.value);
+  updateChordProgressionPreview();
 });
 
 elements.startSession.addEventListener("click", buildSession);
@@ -373,3 +424,4 @@ elements.finishSession.addEventListener("click", finishSession);
 
 updateFocusCard();
 populateChordProgressions();
+updateChordProgressionPreview();

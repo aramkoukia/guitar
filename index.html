@@ -13,7 +13,10 @@
       <span class="brand-mark" aria-hidden="true">F</span>
       <span>Flamenco Daily Practice</span>
     </a>
-    <div class="header-stat" id="headerStat">A little each day</div>
+    <nav class="site-nav" aria-label="Primary navigation">
+      <a href="schedule.html">Weekly schedule</a>
+      <span class="header-stat" id="headerStat">A little each day</span>
+    </nav>
   </header>
 
   <main id="top">
@@ -42,8 +45,25 @@
       </label>
       <p class="custom-help">Choose 15–120 minutes. Sessions under 15 minutes do not allow every practice area.</p>
 
+      <label class="routine-picker" for="routineSelect">
+        <span>
+          <strong>Choose your routine</strong>
+          <small>Use today's suggestion or select any day you feel like practicing.</small>
+        </span>
+        <select id="routineSelect">
+          <option value="suggested">Today's suggestion</option>
+          <option value="0">Monday — Technique</option>
+          <option value="1">Tuesday — Compás</option>
+          <option value="2">Wednesday — Rasgueado</option>
+          <option value="3">Thursday — Falseta</option>
+          <option value="4">Friday — Repertoire</option>
+          <option value="5">Saturday — Listening</option>
+          <option value="6">Sunday — Improvisation</option>
+        </select>
+      </label>
+
       <div class="focus-card">
-        <span class="focus-label">Today's emphasis</span>
+        <span class="focus-label" id="focusLabel">Today's emphasis</span>
         <strong id="focusName">Compás and pulse</strong>
         <p id="focusDescription">Deepen rhythm first, then carry that pulse through the rest of the session.</p>
       </div>

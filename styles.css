@@ -91,6 +91,25 @@ button {
   color: var(--muted);
 }
 
+.site-nav {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+}
+
+.site-nav a {
+  color: var(--accent);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-decoration: none;
+}
+
+.site-nav a:hover,
+.site-nav a:focus-visible {
+  text-decoration: underline;
+}
+
 main {
   width: min(1040px, calc(100% - 40px));
   margin: 0 auto;
@@ -231,6 +250,46 @@ h1 {
   color: var(--muted);
   font-family: Arial, Helvetica, sans-serif;
   font-size: 0.72rem;
+}
+
+.routine-picker {
+  display: grid;
+  grid-template-columns: 1fr minmax(220px, 0.8fr);
+  gap: 24px;
+  align-items: center;
+  margin-top: 26px;
+  padding: 20px 0;
+  border-bottom: 1px solid var(--line);
+  font-family: Arial, Helvetica, sans-serif;
+}
+
+.routine-picker strong,
+.routine-picker small {
+  display: block;
+}
+
+.routine-picker strong {
+  margin-bottom: 4px;
+  font-size: 0.78rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+}
+
+.routine-picker small {
+  color: var(--muted);
+  font-size: 0.72rem;
+  line-height: 1.45;
+}
+
+.routine-picker select {
+  width: 100%;
+  min-height: 44px;
+  padding: 10px 12px;
+  border: 1px solid var(--line);
+  border-radius: 0;
+  background: var(--card);
+  color: var(--ink);
+  font-size: 0.82rem;
 }
 
 .focus-card {
@@ -518,9 +577,75 @@ footer {
   display: none !important;
 }
 
+.schedule-page {
+  width: min(920px, 100%);
+  margin: 0 auto;
+}
+
+.schedule-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 16px;
+  margin-top: 48px;
+}
+
+.schedule-card {
+  min-height: 220px;
+  padding: 26px;
+  border: 1px solid var(--line);
+  background: var(--card);
+}
+
+.schedule-card h2 {
+  margin: 10px 0 12px;
+  font-size: 1.8rem;
+  font-weight: 400;
+}
+
+.schedule-card p {
+  color: var(--muted);
+}
+
+.schedule-day,
+.schedule-focus {
+  color: var(--accent);
+  font-family: Arial, Helvetica, sans-serif;
+  font-size: 0.72rem;
+  font-weight: 700;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.schedule-focus {
+  display: block;
+  margin-top: 22px;
+  color: var(--gold);
+}
+
+.schedule-note {
+  margin-top: 34px;
+  padding: 28px;
+  border-left: 3px solid var(--gold);
+  background: var(--card);
+  box-shadow: var(--shadow);
+}
+
+.schedule-note strong {
+  font-size: 1.35rem;
+  font-weight: 400;
+}
+
+.schedule-note p {
+  color: var(--muted);
+}
+
 @media (max-width: 620px) {
   .header-stat {
     display: none;
+  }
+
+  .site-nav {
+    gap: 0;
   }
 
   main {
@@ -546,6 +671,15 @@ footer {
 
   .routine-item {
     grid-template-columns: 30px 1fr auto;
+  }
+
+  .routine-picker {
+    grid-template-columns: 1fr;
+    gap: 12px;
+  }
+
+  .schedule-grid {
+    grid-template-columns: 1fr;
   }
 
   .session-footer {

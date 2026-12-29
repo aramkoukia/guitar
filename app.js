@@ -108,6 +108,8 @@ const elements = {
   setupPanel: $("#setupPanel"),
   sessionPanel: $("#sessionPanel"),
   dayLabel: $("#dayLabel"),
+  routineSelect: $("#routineSelect"),
+  focusLabel: $("#focusLabel"),
   focusName: $("#focusName"),
   focusDescription: $("#focusDescription"),
   customMinutes: $("#customMinutes"),
@@ -132,6 +134,7 @@ const elements = {
 };
 
 let selectedMinutes = 30;
+let selectedRoutine = null;
 let sessionPlan = [];
 let currentExercise = 0;
 let remainingSeconds = 0;
@@ -141,6 +144,10 @@ let timerRunning = false;
 
 function getFocus() {
   return DAY_FOCUS[(new Date().getDay() + 6) % 7];
+}
+
+function getSelectedFocus() {
+  return selectedRoutine === null ? getFocus() : DAY_FOCUS[selectedRoutine];
 }
 
 function formatDate(date) {
@@ -158,8 +165,9 @@ function formatTime(seconds) {
 }
 
 function updateFocusCard() {
-  const focus = getFocus();
+  const focus = getSelectedFocus();
   elements.dayLabel.textContent = formatDate(new Date());
+  elements.focusLabel.textContent = selectedRoutine === null ? "Today's emphasis" : "Selected routine";
   elements.focusName.textContent = focus.name;
   elements.focusDescription.textContent = focus.description;
   elements.headerStat.textContent = "Practice today • " + formatDate(new Date()).split(",")[0];
@@ -174,13 +182,13 @@ function selectDuration(minutes) {
 }
 
 function allocateDurations(totalMinutes) {
-  const focus = getFocus();
+  const focus = getSelectedFocus();
   const weights = EXERCISES.map((exercise) => {
     const emphasisBoost = exercise.category === focus.emphasis ? 1.45 : 1;
     return exercise.weight * emphasisBoost;
   });
   const rawMinutes = weights.map((weight) => totalMinutes * weight / weights.reduce((sum, item) => sum + item, 0));
-  const minutes = rawMinutes.map((value) => Math.floor(value));
+  const minutes = rawMinutes.map((value) => Math.max(1, Math.floor(value)));
   let remainder = totalMinutes - minutes.reduce((sum, value) => sum + value, 0);
 
   while (remainder > 0) {
@@ -204,12 +212,12 @@ function allocateDurations(totalMinutes) {
 }
 
 function buildSession() {
-  const focus = getFocus();
+  const focus = getSelectedFocus();
   sessionPlan = allocateDurations(selectedMinutes);
   currentExercise = 0;
   elements.sessionDate.textContent = formatDate(new Date());
   elements.sessionMinutes.textContent = selectedMinutes;
-  elements.sessionSummary.textContent = `${focus.name} is today's emphasis. Every block is included, with extra time where it helps most.`;
+  elements.sessionSummary.textContent = `${focus.name} is the selected emphasis. Every block is included, with extra time where it helps most.`;
   elements.setupPanel.classList.add("hidden");
   elements.sessionPanel.classList.remove("hidden");
   elements.saveMessage.textContent = "";
@@ -333,7 +341,7 @@ function finishSession() {
   existing.push({
     date: new Date().toISOString(),
     minutes: selectedMinutes,
-    focus: getFocus().name
+    focus: getSelectedFocus().name
   });
   localStorage.setItem("flamencoPractice", JSON.stringify(existing.slice(-100)));
   elements.saveMessage.textContent = `Saved locally: ${existing.length} session${existing.length === 1 ? "" : "s"} logged.`;
@@ -355,6 +363,11 @@ elements.customMinutes.addEventListener("input", (event) => {
 elements.customMinutes.addEventListener("change", (event) => {
   const minutes = Math.max(15, Math.min(120, Number(event.target.value) || 30));
   selectDuration(minutes);
+});
+
+elements.routineSelect.addEventListener("change", (event) => {
+  selectedRoutine = event.target.value === "suggested" ? null : Number(event.target.value);
+  updateFocusCard();
 });
 
 elements.startSession.addEventListener("click", buildSession);

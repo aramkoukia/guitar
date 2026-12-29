@@ -36,7 +36,12 @@
     { name: "Andalusian with dominant", chords: "Am–G–F–E7", style: "The classic Andalusian cadence with a stronger dominant pull into Am.", rhythm: "Use a free intro or a steady 4/4; the E7 makes the return feel more decisive." },
     { name: "Minor turnaround", chords: "Dm–Am–E–Am", style: "A minor turnaround found in Spanish, folk, and traditional-style music.", rhythm: "A slow 4/4 or free pulse works; emphasize the move through E back to Am." },
     { name: "Four-chord rotation", chords: "Am–C–G–F", style: "A broadly used pop and acoustic progression with a bright, open feel.", rhythm: "Usually 4/4; strum evenly or use an arpeggio." },
-    { name: "Open major loop", chords: "Em–C–G–D", style: "A common major/minor acoustic loop used in pop, folk, and rock.", rhythm: "Usually 4/4 with a strong downbeat and clear bass movement." }
+    { name: "Open major loop", chords: "Em–C–G–D", style: "A common major/minor acoustic loop used in pop, folk, and rock.", rhythm: "Usually 4/4 with a strong downbeat and clear bass movement." },
+    { name: "Minor barre loop", chords: "Bm–G–D–A", style: "A common minor-key rock, pop, and acoustic progression that introduces barre chords.", rhythm: "Usually 4/4; keep the barre light and let the bass notes move clearly." },
+    { name: "Sharp-minor barre loop", chords: "F#m–D–A–E", style: "A widely used minor-key progression in rock, pop, and acoustic music.", rhythm: "Usually 4/4; practice the F#m barre slowly before adding a full strum." },
+    { name: "Minor barre turnaround", chords: "Cm–Ab–Eb–Bb", style: "A darker minor turnaround often used in rock, pop, soul, and Spanish-influenced material.", rhythm: "Try an even 4/4 pulse; keep each chord change relaxed and intentional." },
+    { name: "Flat-major barre cadence", chords: "Fm–Db–Ab–Eb", style: "A lower, dramatic minor cadence used in rock, pop, and ballads.", rhythm: "Works in slow 4/4 or 6/8; give the first chord time to settle." },
+    { name: "C-sharp minor rotation", chords: "C#m–A–E–B", style: "A common minor-key rock and pop rotation that uses barre shapes.", rhythm: "Usually 4/4; use a controlled downstroke pattern before adding syncopation." }
   ];
 
   const VIDEO_REFERENCES = {

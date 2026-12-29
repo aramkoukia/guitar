@@ -59,6 +59,20 @@ const EXERCISES = [
     weight: 2
   },
   {
+    id: "chords",
+    category: "Chord progression",
+    name: "Flamenco chord progression",
+    instructions: "Cycle slowly through Am–G–F–E, keeping each chord clean and the pulse steady. Use a simple rasgueado or arpeggio, then repeat the cadence without stopping.",
+    weight: 2
+  },
+  {
+    id: "left-hand",
+    category: "Left hand",
+    name: "Left-hand chord changes",
+    instructions: "Practice changes between Am, G, F, and E one pair at a time. Lift just before the beat, place fingers together, and minimize motion while keeping every note clear.",
+    weight: 2
+  },
+  {
     id: "rasgueado",
     category: "Rasgueado",
     name: "Controlled right-hand patterns",
@@ -104,6 +118,53 @@ const EXERCISES = [
 
 const $ = (selector) => document.querySelector(selector);
 
+const REFERENCE_ART = {
+  warmup: {
+    caption: "Keep the guitar balanced and both shoulders relaxed. Let the right-hand movement stay close to the strings.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#d49a45" stroke-width="2"/><circle cx="48" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="88" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="128" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><circle cx="168" cy="35" r="13" fill="none" stroke="#fff" stroke-width="2"/><text x="110" y="62" text-anchor="middle" fill="#bbb2aa" font-size="10">RELAXED • EVEN • QUIET</text></svg>`
+  },
+  technique: {
+    caption: "Alternate i-m consistently. The fingertips or nails should meet the string with a small, controlled motion.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M30 18v34M70 18v34M110 18v34M150 18v34M190 18v34" stroke="#777" stroke-width="2"/><path d="M30 52c25-28 55-28 80 0s55 28 80 0" fill="none" stroke="#fff" stroke-width="3"/><text x="110" y="12" text-anchor="middle" fill="#d49a45" font-size="10">i m i m i m i m</text></svg>`
+  },
+  compas: {
+    caption: "Mark the pulse consistently and let the strong accents create the compás without rushing.",
+    picture: `<svg viewBox="0 0 220 70"><g fill="#fff"><circle cx="28" cy="35" r="8"/><circle cx="72" cy="35" r="5" opacity=".55"/><circle cx="116" cy="35" r="5" opacity=".55"/><circle cx="160" cy="35" r="8"/><circle cx="204" cy="35" r="5" opacity=".55"/></g><text x="28" y="62" text-anchor="middle" fill="#d49a45" font-size="10">1</text><text x="160" y="62" text-anchor="middle" fill="#d49a45" font-size="10">accent</text></svg>`
+  },
+  chords: {
+    caption: "Am–G–F–E is a useful Andalusian cadence. Keep the bass line and pulse moving through every change.",
+    picture: `<svg viewBox="0 0 220 70"><g fill="none" stroke="#fff" stroke-width="2"><rect x="10" y="19" width="42" height="34" rx="8"/><rect x="64" y="19" width="42" height="34" rx="8"/><rect x="118" y="19" width="42" height="34" rx="8"/><rect x="172" y="19" width="42" height="34" rx="8"/></g><g fill="#d49a45" font-size="15" text-anchor="middle"><text x="31" y="42">Am</text><text x="85" y="42">G</text><text x="139" y="42">F</text><text x="193" y="42">E</text></g></svg>`
+  },
+  "left-hand": {
+    caption: "Place the fingers close to the fret, use only enough pressure for a clear note, and prepare the next shape.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M30 12v46M70 12v46M110 12v46M150 12v46M190 12v46" stroke="#777" stroke-width="2"/><g fill="#d49a45"><circle cx="70" cy="24" r="7"/><circle cx="110" cy="36" r="7"/><circle cx="150" cy="48" r="7"/></g><text x="110" y="68" text-anchor="middle" fill="#bbb2aa" font-size="10">PREPARE • PLACE • RELEASE</text></svg>`
+  },
+  rasgueado: {
+    caption: "Let the fingers travel in sequence. Finish the pattern with a controlled chord, not excess force.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M18 48c24-34 48-34 72 0s48 34 72 0 48-34 72 0" fill="none" stroke="#fff" stroke-width="3"/><g fill="#d49a45"><circle cx="52" cy="30" r="5"/><circle cx="90" cy="24" r="5"/><circle cx="128" cy="24" r="5"/><circle cx="166" cy="30" r="5"/></g></svg>`
+  },
+  falseta: {
+    caption: "Shape a short phrase with a clear beginning, one strong color change, and a clean ending.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M15 45c30-28 55-28 85 0s55 28 105-18" fill="none" stroke="#fff" stroke-width="3"/><circle cx="15" cy="45" r="6" fill="#d49a45"/><circle cx="205" cy="27" r="6" fill="#d49a45"/><text x="110" y="66" text-anchor="middle" fill="#bbb2aa" font-size="10">BEGIN • SHAPE • RESOLVE</text></svg>`
+  },
+  repertoire: {
+    caption: "Play from start to finish, then isolate only the weakest transition and repeat it musically.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M20 35h180" stroke="#777" stroke-width="2"/><g fill="#d49a45"><circle cx="20" cy="35" r="7"/><circle cx="90" cy="35" r="7"/><circle cx="160" cy="35" r="7"/><circle cx="200" cy="35" r="7"/></g><text x="110" y="62" text-anchor="middle" fill="#bbb2aa" font-size="10">START • TRANSITION • END</text></svg>`
+  },
+  listening: {
+    caption: "Clap or hum the phrase before playing. Listen for where the accent changes and where silence matters.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M18 35h184" stroke="#777" stroke-width="2"/><g fill="#fff"><circle cx="48" cy="35" r="6"/><circle cx="88" cy="35" r="6"/><circle cx="128" cy="35" r="11" fill="#d49a45"/><circle cx="168" cy="35" r="6"/></g><text x="110" y="62" text-anchor="middle" fill="#bbb2aa" font-size="10">HEAR • CLAP • IMITATE</text></svg>`
+  },
+  improvisation: {
+    caption: "Use short calls and responses. Repeat a useful motif and resolve it clearly in the compás.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M20 50c22-42 42-42 64 0s42 42 64 0 42-42 52-22" fill="none" stroke="#fff" stroke-width="3"/><circle cx="84" cy="8" r="6" fill="#d49a45"/><circle cx="148" cy="50" r="6" fill="#d49a45"/></svg>`
+  },
+  cooldown: {
+    caption: "Slow down, listen for an even tone, and write one useful improvement for next time.",
+    picture: `<svg viewBox="0 0 220 70"><path d="M30 35h160" stroke="#777" stroke-width="2"/><circle cx="110" cy="35" r="24" fill="none" stroke="#d49a45" stroke-width="3"/><circle cx="110" cy="35" r="5" fill="#fff"/></svg>`
+  }
+};
+
 const elements = {
   setupPanel: $("#setupPanel"),
   sessionPanel: $("#sessionPanel"),
@@ -123,6 +184,8 @@ const elements = {
   exerciseCategory: $("#exerciseCategory"),
   exerciseName: $("#exerciseName"),
   exerciseInstructions: $("#exerciseInstructions"),
+  exerciseReferencePicture: $("#exerciseReferencePicture"),
+  exerciseReferenceCaption: $("#exerciseReferenceCaption"),
   timerDisplay: $("#timerDisplay"),
   timerProgress: $("#timerProgress"),
   toggleTimer: $("#toggleTimer"),
@@ -236,9 +299,23 @@ function renderRoutine() {
     item.className = "routine-item";
     item.dataset.index = index;
     item.dataset.position = String(index + 1).padStart(2, "0");
-    item.tabIndex = 0;
-    item.setAttribute("role", "button");
-    item.setAttribute("aria-label", `Go to ${exercise.name}, ${exercise.minutes} minutes`);
+
+    const timerButton = document.createElement("button");
+    timerButton.type = "button";
+    timerButton.className = "routine-timer-button";
+    timerButton.textContent = "▶";
+    timerButton.setAttribute("aria-label", `Start ${exercise.name}`);
+    timerButton.addEventListener("click", (event) => {
+      event.stopPropagation();
+      if (currentExercise === index && timerRunning) {
+        toggleTimer();
+      } else if (currentExercise === index) {
+        toggleTimer();
+      } else {
+        loadExercise(index);
+        toggleTimer();
+      }
+    });
 
     const text = document.createElement("div");
     const title = document.createElement("strong");
@@ -249,14 +326,8 @@ function renderRoutine() {
 
     const duration = document.createElement("time");
     duration.textContent = `${exercise.minutes} min`;
-    item.append(text, duration);
+    item.append(timerButton, text, duration);
     item.addEventListener("click", () => loadExercise(index));
-    item.addEventListener("keydown", (event) => {
-      if (event.key === "Enter" || event.key === " ") {
-        event.preventDefault();
-        loadExercise(index);
-      }
-    });
     elements.routineList.append(item);
   });
 }
@@ -265,6 +336,11 @@ function updateRoutineState() {
   document.querySelectorAll(".routine-item").forEach((item, index) => {
     item.classList.toggle("active", index === currentExercise);
     item.classList.toggle("complete", index < currentExercise);
+    const timerButton = item.querySelector(".routine-timer-button");
+    const exercise = sessionPlan[index];
+    const isCurrentRunning = index === currentExercise && timerRunning;
+    timerButton.textContent = isCurrentRunning ? "Ⅱ" : "▶";
+    timerButton.setAttribute("aria-label", `${isCurrentRunning ? "Pause" : "Start"} ${exercise.name}`);
   });
 }
 
@@ -278,6 +354,9 @@ function loadExercise(index) {
   elements.exerciseCategory.textContent = exercise.category;
   elements.exerciseName.textContent = exercise.name;
   elements.exerciseInstructions.textContent = exercise.instructions;
+  const reference = REFERENCE_ART[exercise.id];
+  elements.exerciseReferencePicture.innerHTML = reference.picture;
+  elements.exerciseReferenceCaption.textContent = reference.caption;
   elements.timerDisplay.textContent = formatTime(remainingSeconds);
   elements.timerProgress.style.width = "0%";
   elements.toggleTimer.textContent = "Start";
@@ -289,6 +368,7 @@ function stopTimer() {
   timerId = null;
   timerRunning = false;
   elements.toggleTimer.textContent = "Start";
+  updateRoutineState();
 }
 
 function tick() {
@@ -315,9 +395,11 @@ function toggleTimer() {
     timerId = null;
     timerRunning = false;
     elements.toggleTimer.textContent = "Resume";
+    updateRoutineState();
   } else {
     timerRunning = true;
     elements.toggleTimer.textContent = "Pause";
+    updateRoutineState();
     timerId = window.setInterval(tick, 1000);
   }
 }

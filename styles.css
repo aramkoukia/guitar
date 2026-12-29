@@ -567,7 +567,7 @@ h1 {
 
 .routine-item {
   display: grid;
-  grid-template-columns: 42px 1fr auto;
+  grid-template-columns: 46px 1fr auto;
   gap: 16px;
   align-items: center;
   padding: 18px 14px;
@@ -577,11 +577,24 @@ h1 {
   cursor: pointer;
 }
 
-.routine-item::before {
-  content: attr(data-position);
-  color: var(--muted);
-  font-size: 0.72rem;
+.routine-timer-button {
+  width: 42px;
+  height: 42px;
+  border: 1px solid #d7cec3;
+  border-radius: 50%;
+  background: #fff;
+  color: var(--accent);
+  font-size: 0.82rem;
   font-weight: 800;
+  cursor: pointer;
+  transition: 150ms ease;
+}
+
+.routine-timer-button:hover,
+.routine-timer-button:focus-visible {
+  border-color: var(--accent);
+  background: var(--accent);
+  color: #fff;
 }
 
 .routine-item strong,
@@ -617,6 +630,45 @@ h1 {
 .routine-item.complete time {
   color: var(--muted);
   text-decoration: line-through;
+}
+
+.reference-card {
+  display: grid;
+  grid-template-columns: 220px 1fr;
+  gap: 18px;
+  align-items: center;
+  margin: 22px 0 8px;
+  padding: 16px;
+  border: 1px solid #4f4944;
+  border-radius: 16px;
+  background: rgba(255, 255, 255, 0.04);
+}
+
+.reference-picture {
+  min-height: 70px;
+  display: grid;
+  place-items: center;
+}
+
+.reference-picture svg {
+  width: 100%;
+  max-height: 70px;
+}
+
+.reference-card span {
+  color: var(--gold);
+  font-size: 0.72rem;
+  font-weight: 800;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+}
+
+.reference-card p {
+  min-height: auto;
+  margin: 5px 0 0;
+  color: #bbb2aa;
+  font-size: 0.82rem;
+  line-height: 1.45;
 }
 
 .session-footer {
@@ -752,7 +804,15 @@ footer {
   }
 
   .routine-item {
-    grid-template-columns: 32px 1fr auto;
+    grid-template-columns: 42px 1fr auto;
+  }
+
+  .reference-card {
+    grid-template-columns: 1fr;
+  }
+
+  .reference-picture {
+    min-height: 64px;
   }
 
   .session-footer {

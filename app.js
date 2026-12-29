@@ -16,15 +16,6 @@ const elements = {
   sessionTitle: $("#sessionTitle"),
   sessionSummary: $("#sessionSummary"),
   sessionMinutes: $("#sessionMinutes"),
-  exerciseNumber: $("#exerciseNumber"),
-  exerciseCategory: $("#exerciseCategory"),
-  exerciseName: $("#exerciseName"),
-  exerciseInstructions: $("#exerciseInstructions"),
-  timerDisplay: $("#timerDisplay"),
-  timerProgress: $("#timerProgress"),
-  toggleTimer: $("#toggleTimer"),
-  resetTimer: $("#resetTimer"),
-  skipExercise: $("#skipExercise"),
   routineList: $("#routineList"),
   finishSession: $("#finishSession"),
   saveMessage: $("#saveMessage"),
@@ -117,7 +108,7 @@ function buildSession() {
   elements.sessionTitle.textContent = focus.name;
   elements.sessionDate.textContent = formatDate(new Date());
   elements.sessionMinutes.textContent = selectedMinutes;
-  elements.sessionSummary.textContent = `${focus.name} is the selected emphasis. Every block is included, with extra time where it helps most.`;
+  elements.sessionSummary.textContent = `${focus.name} is the selected emphasis. The session contains ${sessionPlan.length} practice blocks, each with its own timer.`;
   elements.setupPanel.classList.add("hidden");
   elements.sessionPanel.classList.remove("hidden");
   elements.saveMessage.textContent = "";
@@ -154,12 +145,21 @@ function renderRoutine() {
     const text = document.createElement("div");
     const title = document.createElement("strong");
     const category = document.createElement("span");
+    const instructions = document.createElement("p");
     title.textContent = exercise.name;
     category.textContent = exercise.category;
-    text.append(title, category);
+    instructions.textContent = exercise.instructions;
+    text.append(title, category, instructions);
 
-    const duration = document.createElement("time");
-    duration.textContent = `${exercise.minutes} min`;
+    const duration = document.createElement("div");
+    duration.className = "routine-time";
+    const durationLabel = document.createElement("time");
+    durationLabel.textContent = `${exercise.minutes} min`;
+    const timerDisplay = document.createElement("span");
+    timerDisplay.className = "routine-timer-display";
+    timerDisplay.setAttribute("aria-live", "off");
+    timerDisplay.textContent = formatTime(exercise.minutes * 60);
+    duration.append(durationLabel, timerDisplay);
 
     const details = document.createElement("div");
     details.className = "routine-details";
@@ -204,6 +204,10 @@ function updateRoutineState() {
     const isCurrentRunning = index === currentExercise && timerRunning;
     timerButton.textContent = isCurrentRunning ? "Ⅱ" : "▶";
     timerButton.setAttribute("aria-label", `${isCurrentRunning ? "Pause" : "Start"} ${exercise.name}`);
+    const timerDisplay = item.querySelector(".routine-timer-display");
+    timerDisplay.textContent = index === currentExercise
+      ? formatTime(remainingSeconds)
+      : formatTime(exercise.minutes * 60);
   });
 }
 
@@ -213,13 +217,6 @@ function loadExercise(index) {
   const exercise = sessionPlan[currentExercise];
   exerciseSeconds = exercise.minutes * 60;
   remainingSeconds = exerciseSeconds;
-  elements.exerciseNumber.textContent = `Exercise ${currentExercise + 1} of ${sessionPlan.length}`;
-  elements.exerciseCategory.textContent = exercise.category;
-  elements.exerciseName.textContent = exercise.name;
-  elements.exerciseInstructions.textContent = exercise.instructions;
-  elements.timerDisplay.textContent = formatTime(remainingSeconds);
-  elements.timerProgress.style.width = "0%";
-  elements.toggleTimer.textContent = "Start";
   updateRoutineState();
 }
 
@@ -227,21 +224,17 @@ function stopTimer() {
   window.clearInterval(timerId);
   timerId = null;
   timerRunning = false;
-  elements.toggleTimer.textContent = "Start";
   updateRoutineState();
 }
 
 function tick() {
   remainingSeconds -= 1;
-  const elapsed = exerciseSeconds - remainingSeconds;
-  elements.timerDisplay.textContent = formatTime(Math.max(0, remainingSeconds));
-  elements.timerProgress.style.width = `${Math.min(100, elapsed / exerciseSeconds * 100)}%`;
+  document.querySelector(`.routine-item[data-index="${currentExercise}"] .routine-timer-display`).textContent =
+    formatTime(Math.max(0, remainingSeconds));
 
   if (remainingSeconds <= 0) {
     stopTimer();
-    elements.timerDisplay.textContent = "Done";
-    elements.timerProgress.style.width = "100%";
-    elements.toggleTimer.textContent = "Next";
+    document.querySelector(`.routine-item[data-index="${currentExercise}"] .routine-timer-display`).textContent = "Done";
   }
 }
 
@@ -254,11 +247,9 @@ function toggleTimer() {
     window.clearInterval(timerId);
     timerId = null;
     timerRunning = false;
-    elements.toggleTimer.textContent = "Resume";
     updateRoutineState();
   } else {
     timerRunning = true;
-    elements.toggleTimer.textContent = "Pause";
     updateRoutineState();
     timerId = window.setInterval(tick, 1000);
   }
@@ -269,16 +260,8 @@ function goToNextExercise() {
     loadExercise(currentExercise + 1);
   } else {
     stopTimer();
-    elements.toggleTimer.disabled = true;
     elements.finishSession.focus();
   }
-}
-
-function resetTimer() {
-  stopTimer();
-  remainingSeconds = exerciseSeconds;
-  elements.timerDisplay.textContent = formatTime(remainingSeconds);
-  elements.timerProgress.style.width = "0%";
 }
 
 function finishSession() {
@@ -321,14 +304,10 @@ elements.backButton.addEventListener("click", () => {
   stopTimer();
   elements.sessionPanel.classList.add("hidden");
   elements.setupPanel.classList.remove("hidden");
-  elements.toggleTimer.disabled = false;
   elements.finishSession.disabled = false;
   elements.finishSession.textContent = "Finish session";
   window.scrollTo({ top: 0, behavior: "smooth" });
 });
-elements.toggleTimer.addEventListener("click", toggleTimer);
-elements.resetTimer.addEventListener("click", resetTimer);
-elements.skipExercise.addEventListener("click", goToNextExercise);
 elements.finishSession.addEventListener("click", finishSession);
 
 updateFocusCard();

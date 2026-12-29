@@ -614,10 +614,39 @@ h1 {
   text-transform: uppercase;
 }
 
+.routine-item p {
+  margin: 8px 0 0;
+  color: var(--muted);
+  font-size: 0.82rem;
+  line-height: 1.45;
+}
+
 .routine-item time {
   color: var(--accent);
   font-size: 0.78rem;
   font-weight: 800;
+}
+
+.routine-time {
+  min-width: 76px;
+  text-align: right;
+}
+
+.routine-time time,
+.routine-timer-display {
+  display: block;
+}
+
+.routine-timer-display {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: 0.72rem;
+  font-variant-numeric: tabular-nums;
+  font-weight: 700;
+}
+
+.routine-item.active .routine-timer-display {
+  color: var(--accent);
 }
 
 .routine-item.active {

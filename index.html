@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <meta name="description" content="A daily flamenco guitar practice planner with timers and complete routines.">
   <title>Flamenco Daily Practice</title>
-  <link rel="stylesheet" href="styles.css?v=20261229-intuitive">
+  <link rel="stylesheet" href="styles.css?v=20261229-design">
 </head>
 <body>
   <header class="site-header">
@@ -74,20 +74,22 @@
         <h3>How long will you practice?</h3>
         <span id="dayLabel"></span>
       </div>
-      <div class="duration-options" role="group" aria-label="Practice duration">
-        <button class="duration-option" data-minutes="15" type="button"><strong>15</strong><span>min</span></button>
-        <button class="duration-option selected" data-minutes="30" type="button"><strong>30</strong><span>min</span></button>
-        <button class="duration-option" data-minutes="45" type="button"><strong>45</strong><span>min</span></button>
-        <button class="duration-option" data-minutes="60" type="button"><strong>60</strong><span>min</span></button>
+      <div class="duration-controls">
+        <div class="duration-options" role="group" aria-label="Practice duration">
+          <button class="duration-option" data-minutes="15" type="button"><strong>15</strong><span>min</span></button>
+          <button class="duration-option selected" data-minutes="30" type="button"><strong>30</strong><span>min</span></button>
+          <button class="duration-option" data-minutes="45" type="button"><strong>45</strong><span>min</span></button>
+          <button class="duration-option" data-minutes="60" type="button"><strong>60</strong><span>min</span></button>
+        </div>
+        <label class="custom-duration" for="customMinutes">
+          <span>Custom</span>
+          <span class="custom-input-wrap">
+            <input id="customMinutes" type="number" min="15" max="120" value="30" inputmode="numeric" aria-label="Custom practice duration">
+            <span>min</span>
+          </span>
+        </label>
       </div>
-      <label class="custom-duration" for="customMinutes">
-        <span>Custom duration</span>
-        <span class="custom-input-wrap">
-          <input id="customMinutes" type="number" min="15" max="120" value="30" inputmode="numeric">
-          <span>min</span>
-        </span>
-      </label>
-      <p class="custom-help">Choose 15–120 minutes. Sessions under 15 minutes do not allow every practice area.</p>
+      <p class="custom-help">Custom sessions can be 15–120 minutes.</p>
       <label class="routine-picker" for="routineSelect">
         <span>
           <strong>Full practice routine</strong>
@@ -160,8 +162,8 @@
     <p>Made for daily practice. Progress comes from consistency, not from playing fast.</p>
   </footer>
 
-  <script src="practice-data.js?v=20261229-intuitive"></script>
-  <script src="audio.js?v=20261229-intuitive"></script>
-  <script src="app.js?v=20261229-intuitive"></script>
+  <script src="practice-data.js?v=20261229-design"></script>
+  <script src="audio.js?v=20261229-design"></script>
+  <script src="app.js?v=20261229-design"></script>
 </body>
 </html>

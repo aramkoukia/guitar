@@ -1,6 +1,7 @@
 const { DAY_FOCUS, EXERCISES, CHORD_PROGRESSIONS, SONGS, VIDEO_REFERENCES, REFERENCE_ART } = window.FlamencoPracticeData;
 const $ = (selector) => document.querySelector(selector);
 
+// DOM references are kept together so rendering functions do not query the page repeatedly.
 const elements = {
   setupPanel: $("#setupPanel"),
   sessionPanel: $("#sessionPanel"),
@@ -42,6 +43,7 @@ let exerciseSeconds = 0;
 let timerId = null;
 let timerRunning = false;
 
+// Focus and date helpers
 function getFocus() {
   return DAY_FOCUS[(new Date().getDay() + 6) % 7];
 }
@@ -64,6 +66,7 @@ function formatTime(seconds) {
   return `${String(minutes).padStart(2, "0")}:${String(remainder).padStart(2, "0")}`;
 }
 
+// Setup and selection state
 function updateFocusCard() {
   const focus = getSelectedFocus();
   elements.dayLabel.textContent = formatDate(new Date());
@@ -194,6 +197,7 @@ function allocateDurations(totalMinutes) {
   }));
 }
 
+// Session construction and rendering
 function buildSession() {
   const focus = getSelectedFocus();
   sessionPlan = allocateDurations(selectedMinutes).map((exercise) => ({
@@ -359,6 +363,7 @@ function renderRoutine() {
   });
 }
 
+// Timer state
 function updateRoutineState() {
   document.querySelectorAll(".routine-item").forEach((item, index) => {
     item.classList.toggle("active", index === currentExercise);

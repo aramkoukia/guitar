@@ -116,6 +116,7 @@ const elements = {
   startSession: $("#startSession"),
   backButton: $("#backButton"),
   sessionDate: $("#sessionDate"),
+  sessionTitle: $("#sessionTitle"),
   sessionSummary: $("#sessionSummary"),
   sessionMinutes: $("#sessionMinutes"),
   exerciseNumber: $("#exerciseNumber"),
@@ -170,6 +171,7 @@ function updateFocusCard() {
   elements.focusLabel.textContent = selectedRoutine === null ? "Today's emphasis" : "Selected routine";
   elements.focusName.textContent = focus.name;
   elements.focusDescription.textContent = focus.description;
+  elements.routineSelect.setAttribute("aria-label", `Selected routine: ${focus.name}`);
   elements.headerStat.textContent = "Practice today • " + formatDate(new Date()).split(",")[0];
 }
 
@@ -215,6 +217,7 @@ function buildSession() {
   const focus = getSelectedFocus();
   sessionPlan = allocateDurations(selectedMinutes);
   currentExercise = 0;
+  elements.sessionTitle.textContent = focus.name;
   elements.sessionDate.textContent = formatDate(new Date());
   elements.sessionMinutes.textContent = selectedMinutes;
   elements.sessionSummary.textContent = `${focus.name} is the selected emphasis. Every block is included, with extra time where it helps most.`;
@@ -232,6 +235,7 @@ function renderRoutine() {
     const item = document.createElement("li");
     item.className = "routine-item";
     item.dataset.index = index;
+    item.dataset.position = String(index + 1).padStart(2, "0");
     item.tabIndex = 0;
     item.setAttribute("role", "button");
     item.setAttribute("aria-label", `Go to ${exercise.name}, ${exercise.minutes} minutes`);
